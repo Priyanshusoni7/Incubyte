@@ -48,3 +48,12 @@ it('rejects evidence missing from the proposed commit', () => {
   expect(result.status).not.toBe(0);
   expect(result.stderr).toContain('Missing evidence');
 });
+
+it('rejects a GREEN commit backed only by a failing test report', () => {
+  const message = phase => (phase === 'RED' ? 'test' : 'feat') + ': check event price\n\nTask: M4.1\nPhase: ' +
+    phase + '\nEvidence: reports/tdd/event.txt\n\n\n' + trailer;
+  expect(git('commit', '--cleanup=verbatim', '-m', message('RED')).status).toBe(0);
+  const result = git('commit', '--allow-empty', '--cleanup=verbatim', '-m', message('GREEN'));
+  expect(result.status).not.toBe(0);
+  expect(result.stderr).toContain('exit status');
+});

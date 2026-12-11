@@ -1,0 +1,30 @@
+Command: npm test -- tests/unit/commit-policy.test.mjs
+Exit: 1
+> incubyte-ticket-booking@0.1.0 test
+> vitest run tests/unit tests/unit/commit-policy.test.mjs
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/unit/commit-policy.test.mjs (10 tests | 1 failed) 5803ms
+   × rejects a GREEN commit backed only by a failing test report 1149ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/commit-policy.test.mjs > rejects a GREEN commit backed only by a failing test report
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ tests/unit/commit-policy.test.mjs:57:29
+     55|   expect(git('commit', '--cleanup=verbatim', '-m', message('RED')).sta…
+     56|   const result = git('commit', '--allow-empty', '--cleanup=verbatim', …
+     57|   expect(result.status).not.toBe(0);
+       |                             ^
+     58|   expect(result.stderr).toContain('exit status');
+     59| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 14 passed (15)
+   Start at  00:49:50
+   Duration  6.23s (transform 118ms, setup 0ms, import 477ms, tests 7.52s, environment 0ms)
