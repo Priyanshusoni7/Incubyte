@@ -1,0 +1,57 @@
+Command: npm test -- tests/unit/http.test.mjs
+Exit: 1
+> incubyte-ticket-booking@0.1.0 test
+> vitest run tests/unit tests/unit/http.test.mjs
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/unit/http.test.mjs (2 tests | 2 failed) 50ms
+   × reports process liveness while the database is unconfigured 42ms
+   × returns a JSON error for an unknown API route 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/http.test.mjs > reports process liveness while the database is unconfigured
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/unit/http.test.mjs:7:27
+      5| it('reports process liveness while the database is unconfigured', asyn…
+      6|   const response = await request(app).get('/health');
+      7|   expect(response.status).toBe(200);
+       |                           ^
+      8|   expect(response.body).toEqual({ status: 'ok' });
+      9| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/http.test.mjs > returns a JSON error for an unknown API route
+AssertionError: expected undefined to be 'NOT_FOUND' // Object.is equality
+
+- Expected:
+"NOT_FOUND"
+
++ Received:
+undefined
+
+ ❯ tests/unit/http.test.mjs:14:37
+     12|   const response = await request(app).get('/api/missing');
+     13|   expect(response.status).toBe(404);
+     14|   expect(response.body.error?.code).toBe('NOT_FOUND');
+       |                                     ^
+     15| });
+     16|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 12 passed (14)
+   Start at  00:47:45
+   Duration  4.37s (transform 55ms, setup 0ms, import 397ms, tests 5.79s, environment 0ms)
