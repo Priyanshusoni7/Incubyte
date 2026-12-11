@@ -1,0 +1,29 @@
+Command: npm run check
+Exit: 0
+> incubyte-ticket-booking@0.1.0 check
+> npm run typecheck && npm run lint && npm test && npm run build
+
+
+> incubyte-ticket-booking@0.1.0 typecheck
+> tsc --noEmit
+
+
+> incubyte-ticket-booking@0.1.0 lint
+> eslint .
+
+
+> incubyte-ticket-booking@0.1.0 test
+> vitest run tests/unit
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  00:47:09
+   Duration  5.58s (transform 55ms, setup 0ms, import 91ms, tests 7.31s, environment 0ms)
+
+
+> incubyte-ticket-booking@0.1.0 build
+> tsc

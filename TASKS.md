@@ -90,3 +90,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1.3 RED — reject orphan GREEN commits and absent evidence. See reports/tdd/M1.3-red.txt.
 - M1.3 GREEN — check task history and evidence in Git objects. See reports/tdd/M1.3-green.txt.
 - M1.4 RED — require explicit pending and unsafe database configuration outcomes. See reports/tdd/M1.4-red.txt.
+- M1.4 GREEN — validate database settings before running MySQL checks. See reports/tdd/M1.4-green.txt.
