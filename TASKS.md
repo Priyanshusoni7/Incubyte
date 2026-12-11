@@ -86,3 +86,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 
 - M1.1 SETUP: dependencies installed. npm run typecheck, lint and build each exited 0.
 - M1.2 RED — require attribution on commits created through Git. See reports/tdd/M1.2-red.txt.
+- M1.2 GREEN — validate commit messages and PDF coauthor formatting. See reports/tdd/M1.2-green.txt.
