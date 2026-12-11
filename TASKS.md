@@ -92,3 +92,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1.4 RED — require explicit pending and unsafe database configuration outcomes. See reports/tdd/M1.4-red.txt.
 - M1.4 GREEN — validate database settings before running MySQL checks. See reports/tdd/M1.4-green.txt.
 - M1.5 RED — specify HTTP liveness and JSON missing-route responses. See reports/tdd/M1.5-red.txt.
+- M1.5 GREEN — serve process health and structured route errors. See reports/tdd/M1.5-green.txt.
