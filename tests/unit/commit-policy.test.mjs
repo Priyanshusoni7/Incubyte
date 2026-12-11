@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -16,6 +16,9 @@ function git(...args) {
 beforeEach(() => {
   directory = mkdtempSync(join(tmpdir(), 'incubyte-hook-'));
   expect(git('init', '-q').status).toBe(0);
+  mkdirSync(join(directory, 'reports/tdd'), { recursive: true });
+  writeFileSync(join(directory, 'reports/tdd/event.txt'), 'Command: npm test\nExit: 1\nExpected failure\n');
+  expect(git('add', 'reports/tdd/event.txt').status).toBe(0);
 });
 afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
@@ -30,4 +33,18 @@ it.each([
 ])('%s', (_, message, valid) => {
   const result = git('commit', '--allow-empty', '--cleanup=verbatim', '-m', message);
   expect(result.status === 0, result.stderr).toBe(valid);
+});
+
+it('rejects GREEN without a preceding RED in the same task', () => {
+  const msg = 'feat: accept booking\n\nTask: M4.1\nPhase: GREEN\nEvidence: reports/tdd/event.txt\n\n\n' + trailer;
+  const result = git('commit', '--allow-empty', '--cleanup=verbatim', '-m', msg);
+  expect(result.status).not.toBe(0);
+  expect(result.stderr).toContain('preceding RED');
+});
+
+it('rejects evidence missing from the proposed commit', () => {
+  const msg = 'test: reject duplicate event\n\nTask: M4.1\nPhase: RED\nEvidence: reports/tdd/absent.txt\n\n\n' + trailer;
+  const result = git('commit', '--allow-empty', '--cleanup=verbatim', '-m', msg);
+  expect(result.status).not.toBe(0);
+  expect(result.stderr).toContain('Missing evidence');
 });

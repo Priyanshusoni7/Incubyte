@@ -1,0 +1,43 @@
+Command: npm test -- tests/unit/commit-policy.test.mjs
+Exit: 1
+> incubyte-ticket-booking@0.1.0 test
+> vitest run tests/unit tests/unit/commit-policy.test.mjs
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/unit/commit-policy.test.mjs (9 tests | 2 failed) 3873ms
+   × rejects GREEN without a preceding RED in the same task 582ms
+   × rejects evidence missing from the proposed commit 579ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/commit-policy.test.mjs > rejects GREEN without a preceding RED in the same task
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ tests/unit/commit-policy.test.mjs:41:29
+     39|   const msg = 'feat: accept booking\n\nTask: M4.1\nPhase: GREEN\nEvide…
+     40|   const result = git('commit', '--allow-empty', '--cleanup=verbatim', …
+     41|   expect(result.status).not.toBe(0);
+       |                             ^
+     42|   expect(result.stderr).toContain('preceding RED');
+     43| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/commit-policy.test.mjs > rejects evidence missing from the proposed commit
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ tests/unit/commit-policy.test.mjs:48:29
+     46|   const msg = 'test: reject duplicate event\n\nTask: M4.1\nPhase: RED\…
+     47|   const result = git('commit', '--allow-empty', '--cleanup=verbatim', …
+     48|   expect(result.status).not.toBe(0);
+       |                             ^
+     49|   expect(result.stderr).toContain('Missing evidence');
+     50| });
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  00:44:40
+   Duration  4.19s (transform 27ms, setup 0ms, import 48ms, tests 3.87s, environment 0ms)
