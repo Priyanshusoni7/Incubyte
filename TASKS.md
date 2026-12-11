@@ -85,3 +85,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
   human-assisted PowerShell handoff and independently verify the resulting history.
 
 - M1.1 SETUP: dependencies installed. npm run typecheck, lint and build each exited 0.
+- M1.2 RED — require attribution on commits created through Git. See reports/tdd/M1.2-red.txt.

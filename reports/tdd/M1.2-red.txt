@@ -1,0 +1,45 @@
+Command: npm test
+Exit: 1
+> incubyte-ticket-booking@0.1.0 test
+> vitest run tests/unit
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/unit/commit-policy.test.mjs (7 tests | 5 failed) 1859ms
+   × missing attribution 354ms
+   × wrong spacing 245ms
+   × wrong attribution address 274ms
+   × empty subject description 249ms
+   × missing TDD metadata 271ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/commit-policy.test.mjs > missing attribution
+ FAIL  tests/unit/commit-policy.test.mjs > wrong spacing
+ FAIL  tests/unit/commit-policy.test.mjs > wrong attribution address
+ FAIL  tests/unit/commit-policy.test.mjs > empty subject description
+ FAIL  tests/unit/commit-policy.test.mjs > missing TDD metadata
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/commit-policy.test.mjs:32:46
+     30| ])('%s', (_, message, valid) => {
+     31|   const result = git('commit', '--allow-empty', '--cleanup=verbatim', …
+     32|   expect(result.status === 0, result.stderr).toBe(valid);
+       |                                              ^
+     33| });
+     34|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  00:43:06
+   Duration  2.64s (transform 34ms, setup 0ms, import 59ms, tests 1.86s, environment 0ms)
