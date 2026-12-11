@@ -30,7 +30,11 @@ function audit() {
     if (phase === 'GREEN' && previous?.phase !== 'RED') throw Error(task + ' needs a preceding RED.');
     if (phase === 'REFACTOR' && !['GREEN', 'REFACTOR'].includes(previous?.phase)) throw Error(task + ' needs a preceding GREEN.');
     const ref = sha + ':' + evidence;
-    if (git('cat-file', '-e', ref).status !== 0) throw Error('Missing evidence: ' + ref);
+    const report = git('cat-file', 'blob', ref);
+    if (report.status !== 0) throw Error('Missing evidence: ' + ref);
+    const exit = /^Exit: (\d+)\r?$/m.exec(report.stdout)?.[1];
+    if (!exit || (phase === 'RED') !== (Number(exit) !== 0))
+      throw Error('Evidence exit status disagrees with ' + phase + ': ' + ref);
     const rows = tasks.get(task) ?? [];
     rows.push({ sha, phase });
     tasks.set(task, rows);

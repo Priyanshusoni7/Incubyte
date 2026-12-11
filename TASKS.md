@@ -94,3 +94,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1.5 RED — specify HTTP liveness and JSON missing-route responses. See reports/tdd/M1.5-red.txt.
 - M1.5 GREEN — serve process health and structured route errors. See reports/tdd/M1.5-green.txt.
 - M1.3b RED — catch a GREEN commit reusing failing test evidence. See reports/tdd/M1.3b-red.txt.
+- M1.3b GREEN — require phase-appropriate exit status in saved evidence. See reports/tdd/M1.3b-green.txt.
