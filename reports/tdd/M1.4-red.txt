@@ -1,0 +1,46 @@
+Command: npm test -- tests/unit/db-preflight.test.mjs
+Exit: 1
+> incubyte-ticket-booking@0.1.0 test
+> vitest run tests/unit tests/unit/db-preflight.test.mjs
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/unit/db-preflight.test.mjs (3 tests | 1 failed) 5833ms
+   × handles incomplete settings before connecting 1559ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/db-preflight.test.mjs > handles incomplete settings before connecting
+AssertionError: expected '\n RUN  v4.1.12 C:/Users/Priyanshu/Do…' to contain 'PENDING'
+
+- Expected
++ Received
+
+- PENDING
++
++  RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
++
++
++  Test Files  1 skipped (1)
++       Tests  1 skipped (1)
++    Start at  00:46:21
++    Duration  592ms (transform 44ms, setup 0ms, import 260ms, tests 0ms, environment 0ms)
++
++
+
+ ❯ tests/unit/db-preflight.test.mjs:18:18
+     16|   const output = result.stdout + result.stderr;
+     17|   expect(output).not.toContain('fixture-only');
+     18|   expect(output).toContain(expected);
+       |                  ^
+     19|   expect(result.status).toBe(status);
+     20| }, 25000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 11 passed (12)
+   Start at  00:46:20
+   Duration  6.21s (transform 60ms, setup 0ms, import 99ms, tests 11.58s, environment 0ms)
