@@ -1,0 +1,20 @@
+# Private configuration; only the documented template is tracked.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Reproducible dependencies and generated outputs.
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local scratch. Do not ignore prompts/ or required reports/tdd/ evidence.
+.worktrees/
+.superpowers/
+*.log

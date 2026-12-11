@@ -1,0 +1,85 @@
+# Tasks and milestone gates
+
+## Current authorization/status
+- M0 documents and assessment-audit skill: created; commit and push are being verified.
+- M0 -> M1 continuation explicitly approved by user; no intervening approval.
+- Stop at the M1 approval gate. M2 design and all feature milestones not authorized.
+- Complete AI histories: USER-MANAGED; not a development blocker. Submission audit
+  must still record actual delivery, never assume complete exports exist.
+- Local MySQL settings supplied. TCP handshake verified MySQL 8.0.40. Authenticated database checks require the ignored .env on disk.
+
+## M0 — planning and compliance
+- [x] M0.1 Create AGENTS.md, REQUIREMENTS.md, ARCHITECTURE.md, TEST_PLAN.md, TASKS.md.
+- [x] M0.2 Create repository-local lightweight assessment-audit skill and README.
+- [x] Cross-check all R01-R19/P01-P10 mappings against original four-page PDF.
+- [ ] Commit and push documents with PDF coauthor format; report M0.
+
+## M1 — foundation (each behavior gets its own real RED/GREEN commits)
+- [ ] M1.1 Minimal Node/TypeScript/Vitest tooling and ignore/environment templates.
+      Pure scaffolding/configuration is labeled honestly; no frontend application.
+- [ ] M1.2 Commit-message policy: execute malformed and valid message tests;
+      RED evidence -> commit -> minimal validator -> full suite -> GREEN -> push.
+- [ ] M1.3 History sequencing: reject GREEN without prior matching RED; preserve
+      root/history and validate evidence references; RED/GREEN/push.
+- [ ] M1.4 Environment boundary: blank/partial MySQL inputs explicitly pending,
+      invalid ports rejected, complete inputs parsed without printing secrets;
+      RED/GREEN/push.
+- [ ] M1.5 Minimal HTTP liveness/error boundary with no DB readiness claim;
+      RED/GREEN/push. Typecheck/lint/build.
+- [ ] M1.6 Native MySQL verification entry point and migration location; missing
+      configuration explicitly PENDING; no MySQL correctness claims from mocks.
+- [ ] M1.7 Local hook setup and CI reuse lightweight validators/check commands.
+- [ ] M1.8 Full available verification, independent review, assessment audit,
+      status/report commit, push; STOP FOR USER APPROVAL.
+
+### M1 database-dependent work — PENDING, not passed
+- [ ] MySQL connection/version and isolated test database safety check.
+- [ ] Real migration ledger/schema execution and restart-persistence tests.
+- [ ] Transaction rollback and separate-connection locking verification.
+Schema/transaction behavior cannot receive a verified GREEN until actual MySQL
+tests run. Do not bypass genuine TDD to implement untested database functionality.
+
+## Remaining milestones — planned only
+- M2 Frontend design: auth, discovery/filter, booking, My Bookings, admin; desktop,
+  mobile, navigation, accessibility and loading/error states. Approval before UI.
+- M3 Auth: registration -> login -> token/roles -> refresh restore/logout -> forms.
+- M4 Events: create -> uniqueness -> list -> each filter -> edit/delete -> add seats
+  -> corresponding UI. Every behavior has its own cycle; gate after milestone.
+- M5 Booking: quantity/time -> persistence/pricing -> inventory/rollback -> races
+  -> booking UI. Gate after milestone.
+- M6 Own bookings -> cancellation ownership/time/status -> restoration/races -> UI.
+- M7 Browser journeys, quality review, setup rehearsal, screenshots/reports,
+  complete transcript/user handoff, requirement audit and submission approval.
+
+## Evidence ledger
+Append per increment: task, RED/GREEN/REFACTOR or DOCS/SETUP, command + observed
+result, report path, commit reference (record in a subsequent commit, never amend).
+Record important decisions and limitations with the task. Use actual outputs only.
+
+### 2026-12-11 — M0 documentation and execution blocker
+- Created approved planning documents, README and repository-local audit skill.
+- Added .env.example with blank credential placeholders and ignored local secret
+  environment files. No credentials supplied; no application functionality exists.
+- Node 24.15.0/npm 11.12.1 available. No MySQL-dependent tests executed.
+- Read-only documentation inventory verified all 29 requirement IDs and all nine
+  expected documents/templates. This is a documentation check, not application
+  test evidence.
+- Initial repository inspection: branch main, no commits, empty remote heads.
+- Default Git HTTPS failed with Windows schannel SEC_E_NO_CREDENTIALS.
+  `git -c http.sslBackend=openssl ls-remote --heads origin` exited 0; remote access
+  works without disabling certificate verification. Push has NOT been attempted.
+- Git branch/stage/commit failed: .git/HEAD.lock and .git/index.lock Permission
+  denied. Reinspection confirms branch is still main, all documents untracked,
+  and no commit was created. The environment grants .git read access only.
+- BLOCKED: M0 commit/push and dependent M1 test-first implementation. Do not invent
+  SHAs or proceed with functionality before the required RED commits can be made.
+- Resume after Git metadata write access is available: reread instructions/status,
+  commit M0 with the prepared coauthor format, push, then execute M1 as authorized.
+
+### 2026-12-12 — M0 readiness update
+- Approved shell execution reads the repository; ordinary shell provisioning still fails.
+- npm registry ping succeeded using Node 24.15.0 and npm 11.12.1. Local MySQL service
+  is running and answered the protocol handshake. No password or schema was verified.
+- .env is ignored and untracked; only .env.example was present at inspection.
+- Use automated Git where allowed. If an operation is restricted, follow AGENTS.md's
+  human-assisted PowerShell handoff and independently verify the resulting history.
