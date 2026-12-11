@@ -1,0 +1,32 @@
+{
+  "name": "incubyte-ticket-booking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "test": "vitest run tests/unit",
+    "test:db": "vitest run tests/db",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "build": "tsc",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mysql2": "3.26.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "eslint": "10.16.0",
+    "globals": "16.5.0",
+    "supertest": "7.3.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "4.1.12"
+  }
+}

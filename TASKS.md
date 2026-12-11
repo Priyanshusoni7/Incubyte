@@ -1,7 +1,7 @@
 # Tasks and milestone gates
 
 ## Current authorization/status
-- M0 documents and assessment-audit skill: created; commit and push are being verified.
+- M0 documents and assessment-audit skill: created and pushed in 25ecf35.
 - M0 -> M1 continuation explicitly approved by user; no intervening approval.
 - Stop at the M1 approval gate. M2 design and all feature milestones not authorized.
 - Complete AI histories: USER-MANAGED; not a development blocker. Submission audit
@@ -12,10 +12,10 @@
 - [x] M0.1 Create AGENTS.md, REQUIREMENTS.md, ARCHITECTURE.md, TEST_PLAN.md, TASKS.md.
 - [x] M0.2 Create repository-local lightweight assessment-audit skill and README.
 - [x] Cross-check all R01-R19/P01-P10 mappings against original four-page PDF.
-- [ ] Commit and push documents with PDF coauthor format; report M0.
+- [x] Commit and push documents with PDF coauthor format; report M0.
 
 ## M1 — foundation (each behavior gets its own real RED/GREEN commits)
-- [ ] M1.1 Minimal Node/TypeScript/Vitest tooling and ignore/environment templates.
+- [x] M1.1 Minimal Node/TypeScript/Vitest tooling and ignore/environment templates.
       Pure scaffolding/configuration is labeled honestly; no frontend application.
 - [ ] M1.2 Commit-message policy: execute malformed and valid message tests;
       RED evidence -> commit -> minimal validator -> full suite -> GREEN -> push.
@@ -83,3 +83,5 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - .env is ignored and untracked; only .env.example was present at inspection.
 - Use automated Git where allowed. If an operation is restricted, follow AGENTS.md's
   human-assisted PowerShell handoff and independently verify the resulting history.
+
+- M1.1 SETUP: dependencies installed. npm run typecheck, lint and build each exited 0.
