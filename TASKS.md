@@ -6,7 +6,7 @@
 - Stop at the M1 approval gate. M2 design and all feature milestones not authorized.
 - Complete AI histories: USER-MANAGED; not a development blocker. Submission audit
   must still record actual delivery, never assume complete exports exist.
-- Local MySQL settings supplied. TCP handshake verified MySQL 8.0.40. Authenticated database checks require the ignored .env on disk.
+- Local MySQL settings supplied. TCP handshake verified MySQL 8.0.40. Authenticated access verified for the application and dedicated test schemas. The test-schema temporary-table read/write and rollback probe passed.
 
 ## M0 — planning and compliance
 - [x] M0.1 Create AGENTS.md, REQUIREMENTS.md, ARCHITECTURE.md, TEST_PLAN.md, TASKS.md.
@@ -17,24 +17,24 @@
 ## M1 — foundation (each behavior gets its own real RED/GREEN commits)
 - [x] M1.1 Minimal Node/TypeScript/Vitest tooling and ignore/environment templates.
       Pure scaffolding/configuration is labeled honestly; no frontend application.
-- [ ] M1.2 Commit-message policy: execute malformed and valid message tests;
+- [x] M1.2 Commit-message policy: execute malformed and valid message tests;
       RED evidence -> commit -> minimal validator -> full suite -> GREEN -> push.
-- [ ] M1.3 History sequencing: reject GREEN without prior matching RED; preserve
+- [x] M1.3 History sequencing: reject GREEN without prior matching RED; preserve
       root/history and validate evidence references; RED/GREEN/push.
-- [ ] M1.4 Environment boundary: blank/partial MySQL inputs explicitly pending,
+- [x] M1.4 Environment boundary: blank/partial MySQL inputs explicitly pending,
       invalid ports rejected, complete inputs parsed without printing secrets;
       RED/GREEN/push.
-- [ ] M1.5 Minimal HTTP liveness/error boundary with no DB readiness claim;
+- [x] M1.5 Minimal HTTP liveness/error boundary with no DB readiness claim;
       RED/GREEN/push. Typecheck/lint/build.
-- [ ] M1.6 Native MySQL verification entry point and migration location; missing
+- [x] M1.6 Native MySQL verification entry point and migration location; missing
       configuration explicitly PENDING; no MySQL correctness claims from mocks.
 - [ ] M1.7 Local hook setup and CI reuse lightweight validators/check commands.
 - [ ] M1.8 Full available verification, independent review, assessment audit,
       status/report commit, push; STOP FOR USER APPROVAL.
 
-### M1 database-dependent work — PENDING, not passed
-- [ ] MySQL connection/version and isolated test database safety check.
-- [ ] Real migration ledger/schema execution and restart-persistence tests.
+### M1 database-dependent verification
+- [x] MySQL connection/version and isolated test database safety check.
+- [x] Real migration ledger/schema execution and data persistence across runner restarts.
 - [ ] Transaction rollback and separate-connection locking verification.
 Schema/transaction behavior cannot receive a verified GREEN until actual MySQL
 tests run. Do not bypass genuine TDD to implement untested database functionality.
@@ -95,3 +95,7 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1.5 GREEN — serve process health and structured route errors. See reports/tdd/M1.5-green.txt.
 - M1.3b RED — catch a GREEN commit reusing failing test evidence. See reports/tdd/M1.3b-red.txt.
 - M1.3b GREEN — require phase-appropriate exit status in saved evidence. See reports/tdd/M1.3b-green.txt.
+
+- M1 readiness: automated stage, commit and push verified through 19cefab. Use the human-assisted fallback only for restricted operations. The real DB connection suite passed (1/1).
+- M1.6: RED 2404387 and GREEN 2790e05 pushed. MySQL 2/2 passed. Local PowerShell regression passed all 15 unit tests, typecheck, lint and build.
+- M1.7: local hook path verified as .githooks. CI configuration prepared; first hosted run pending.

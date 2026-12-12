@@ -1,0 +1,23 @@
+name: Foundation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+      - run: npm run audit:commits
+      - run: npm ci
+      - run: npm run check
+      - name: Report database verification status
+        if: always()
+        run: echo 'MySQL integration tests are PENDING on CI. This job runs the database-independent suite.' >> "$GITHUB_STEP_SUMMARY"
