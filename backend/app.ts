@@ -1,9 +1,15 @@
 import express from 'express';
+import { auth } from './auth/routes.js';
+import { handleError, protectMutations } from './http.js';
 
 export const app = express();
+app.use('/api', protectMutations, express.json({ limit: '16kb' }));
+app.use('/api/auth', auth);
 app.get('/health', (_request, response) => {
   response.json({ status: 'ok' });
 });
+// Error middleware handles failures forwarded by Express 5 async routes.
+app.use(handleError);
 app.use((_request, response) => {
   response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found.' } });
 });

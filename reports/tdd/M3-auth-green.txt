@@ -1,0 +1,10 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/auth.test.mjs
+Exit: 0
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:03:14
+   Duration  1.47s (transform 107ms, setup 0ms, import 399ms, tests 727ms, environment 0ms)
