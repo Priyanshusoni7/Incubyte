@@ -21,8 +21,12 @@ function audit() {
   if (pending) records.push({ sha: '', message: readFileSync(pending, 'utf8') });
 
   const tasks = new Map();
+  // Only commits already in the project when the attribution changed are grandfathered.
+  const legacyTip = '96f32aa5f8b29fa86b5505ee6943fe6cb03e24a9';
+  const legacyHistory = git('rev-list', legacyTip);
+  const legacyCommits = new Set(legacyHistory.status === 0 ? legacyHistory.stdout.trim().split(/\s+/) : []);
   for (const { sha, message } of records) {
-    const entry = inspectMessage(message);
+    const entry = inspectMessage(message, legacyCommits.has(sha));
     if (!entry) continue;
     const { task, phase, evidence } = entry;
     const previous = (tasks.get(task) ?? []).findLast(row =>

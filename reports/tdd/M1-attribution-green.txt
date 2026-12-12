@@ -1,0 +1,9 @@
+Command: node node_modules/vitest/vitest.mjs run tests/unit/codex-attribution.test.mjs
+Exit: 0
+Test Files  1 passed (1)
+Tests  2 passed (2)
+
+npm run audit:commits: validated 17 commits, including the RED commit and its 16 predecessors.
+npm run test:db: 2 passed.
+npm run check in managed shell: typecheck and lint passed; 7 unit tests passed and 10 failed at temporary git init before exercising the hook. Full user-terminal check is required before commit.
+User-terminal verification: npm run check passed (typecheck, lint, unit suite and build).

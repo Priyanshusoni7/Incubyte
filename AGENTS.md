@@ -84,9 +84,11 @@
   requests where escalation is explicitly disabled.
 - Use small descriptive commits when work occurs, not a retrospective batch.
 - Functional commits identify the task and phase and reference test evidence.
-- Every AI-assisted commit (including documentation/setup/tests) must use the
-  actual tool name in the PDF format, e.g.:
-  Co-authored-by: Codex <AI@users.noreply.github.com>
+- Every AI-assisted commit (including documentation/setup/tests) must identify
+  the actual tool. For new Codex-assisted commits, use exactly:
+  Co-authored-by: Codex <codex@openai.com>
+- During history validation, accept the previous Codex address on the existing
+  history through 96f32aa5f8b29fa86b5505ee6943fe6cb03e24a9 (inclusive).
 - Preserve two empty lines immediately before the co-author trailer; use
   --cleanup=verbatim and inspect the stored message. Attribute other tools used.
 - Keep commit validation lightweight; run it locally and over full history in CI.

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const trailer = 'Co-authored-by: Codex <AI@users.noreply.github.com>';
+const trailer = 'Co-authored-by: Codex <codex@openai.com>';
 let directory;
 function git(...args) {
   const env = { ...process.env };
@@ -25,7 +25,7 @@ afterEach(() => rmSync(directory, { recursive: true, force: true }));
 it.each([
   ['missing attribution', 'docs: explain local setup', false],
   ['wrong spacing', 'docs: explain local setup\n\n' + trailer, false],
-  ['wrong attribution address', 'docs: explain local setup\n\n\n' + trailer.replace('AI@', 'wrong@'), false],
+  ['wrong attribution address', 'docs: explain local setup\n\n\n' + trailer.replace('codex@', 'wrong@'), false],
   ['empty subject description', 'docs: \n\n\n' + trailer, false],
   ['missing TDD metadata', 'feat: validate an event\n\n\n' + trailer, false],
   ['documentation commit', 'docs: explain local setup\n\n\n' + trailer, true],

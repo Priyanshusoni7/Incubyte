@@ -111,3 +111,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1.8 verification and review performed. The remaining gate item is committing this report and verifying its push. Stop before M2 for approval.
 
 - M1 attribution follow-up, RED: the two new-message tests failed as expected. The current policy rejects codex@openai.com and accepts the previous address. See reports/tdd/M1-attribution-red.txt. The existing hook also enforces the previous address on the RED commit itself.
+- M1 attribution GREEN: new Codex commits require codex@openai.com; historical validation uses the ancestry of the last legacy commit. RED 384cec7. See reports/tdd/M1-attribution-green.txt.
