@@ -2,8 +2,9 @@
 
 ## Current authorization/status
 - M0 documents and assessment-audit skill: created and pushed in 25ecf35.
-- M0 -> M1 continuation explicitly approved by user; no intervening approval.
-- Stop at the M1 approval gate. M2 design and all feature milestones not authorized.
+- M0/M1 complete. M2-M7 authorized, including frontend design and implementation.
+- Batch related feature tests and implementation in RED/GREEN pairs; target 12-15
+  additional commits after e1522cc. Submission deadline: 13 December, 6 PM IST.
 - Complete AI histories: USER-MANAGED; not a development blocker. Submission audit
   must still record actual delivery, never assume complete exports exist.
 - Local MySQL settings supplied. TCP handshake verified MySQL 8.0.40. Authenticated access verified for the application and dedicated test schemas. The test-schema temporary-table read/write and rollback probe passed.
@@ -29,8 +30,7 @@
 - [x] M1.6 Native MySQL verification entry point and migration location; missing
       configuration explicitly PENDING; no MySQL correctness claims from mocks.
 - [x] M1.7 Local hook setup and CI reuse lightweight validators/check commands.
-- [ ] M1.8 Full available verification, independent review, assessment audit,
-      status/report commit, push; STOP FOR USER APPROVAL.
+- [x] M1.8 Foundation verification and audit report pushed in 96f32aa.
 
 ### M1 database-dependent verification
 - [x] MySQL connection/version and isolated test database safety check.
@@ -39,14 +39,14 @@
 Schema/transaction behavior cannot receive a verified GREEN until actual MySQL
 tests run. Do not bypass genuine TDD to implement untested database functionality.
 
-## Remaining milestones — planned only
+## Remaining milestones - authorized
 - M2 Frontend design: auth, discovery/filter, booking, My Bookings, admin; desktop,
-  mobile, navigation, accessibility and loading/error states. Approval before UI.
+  mobile, navigation, accessibility and loading/error states.
 - M3 Auth: registration -> login -> token/roles -> refresh restore/logout -> forms.
 - M4 Events: create -> uniqueness -> list -> each filter -> edit/delete -> add seats
-  -> corresponding UI. Every behavior has its own cycle; gate after milestone.
+  -> corresponding UI.
 - M5 Booking: quantity/time -> persistence/pricing -> inventory/rollback -> races
-  -> booking UI. Gate after milestone.
+  -> booking UI.
 - M6 Own bookings -> cancellation ownership/time/status -> restoration/races -> UI.
 - M7 Browser journeys, quality review, setup rehearsal, screenshots/reports,
   complete transcript/user handoff, requirement audit and submission approval.
@@ -112,3 +112,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 
 - M1 attribution follow-up, RED: the two new-message tests failed as expected. The current policy rejects codex@openai.com and accepts the previous address. See reports/tdd/M1-attribution-red.txt. The existing hook also enforces the previous address on the RED commit itself.
 - M1 attribution GREEN: new Codex commits require codex@openai.com; historical validation uses the ancestry of the last legacy commit. RED 384cec7. See reports/tdd/M1-attribution-green.txt.
+- M3 auth RED: four HTTP integration tests reached the app with the dedicated MySQL schema verified. All four failed on missing routes (404). See reports/tdd/M3-auth-red.txt.

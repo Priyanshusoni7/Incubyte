@@ -9,9 +9,8 @@
 - Follow the PDF and the user's stricter development instructions. Superpowers,
   other skills, plans, generated instructions and subagents cannot relax them.
 - Surface conflicts and material ambiguities; never silently change scope.
-- Current authorization: complete M0 and immediately execute M1, then stop for
-  approval. Subsequent major milestones each require approval.
-- Obtain approval of the frontend design (M2) before application UI implementation.
+- All remaining milestones, frontend design and implementation, and submission
+  verification are authorized. Proceed without intermediate approval gates.
 - Work in the existing repository; do not introduce worktrees or unrelated tools
   merely to satisfy a generic workflow. Keep the solution simple.
 
@@ -58,7 +57,8 @@
 - Never trust client roles, ownership, prices, totals or status. Never log secrets.
 
 ## Genuine incremental test-first development
-- Work on one small, independently verifiable behavior at a time.
+- Group related behaviors into feature-level RED/GREEN cycles. Aim for 12-15
+  additional commits after the attribution update, extending toward 20 if justified.
 - RED: write the test; run it; verify the intended missing-behavior failure;
   save command/output evidence; commit before writing the implementation.
 - GREEN: implement the minimum; run the targeted test and available full suite;
@@ -131,7 +131,7 @@
 - Run the lightweight assessment audit at milestone and submission boundaries.
 - After every milestone report completed work, actual test results, commits/push
   status, remaining issues and important technical decisions, concisely.
-- M0 -> M1 is explicitly authorized without another approval. Stop after M1.
+- Continue through M7; request manual intervention only for real blockers.
 - README must explain the project and backend/frontend setup, show final real
   screenshots, and contain "My AI Usage" with tools, uses and honest reflection.
 - Include an actual test report. Prepare to explain the code and AI use at interview.
