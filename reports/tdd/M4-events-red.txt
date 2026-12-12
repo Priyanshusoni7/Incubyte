@@ -1,0 +1,54 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/events.test.mjs
+Exit: 1
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/db/events.test.mjs (2 tests | 2 failed) 552ms
+   × requires a session to list and search upcoming events 10ms
+   × enforces admin writes, normalized uniqueness, discovery filters and soft deletion 5ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  00:03:16
+   Duration  1.27s (transform 106ms, setup 0ms, import 399ms, tests 552ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/db/events.test.mjs > requires a session to list and search upcoming events
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/db/events.test.mjs:54:51
+     52| it('requires a session to list and search upcoming events', async () =…
+     53|   for (const path of ['/api/events', '/api/events/search'])
+     54|     expect((await request(app).get(path)).status).toBe(401);
+       |                                                   ^
+     55| });
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/db/events.test.mjs > enforces admin writes, normalized uniqueness, discovery filters and soft deletion
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/db/events.test.mjs:59:54
+     57| it('enforces admin writes, normalized uniqueness, discovery filters an…
+     58|   const path = '/api/events';
+     59|   expect((await mutate('post', path, event)).status).toBe(403);
+       |                                                      ^
+     60|   await db.execute("UPDATE users SET role = 'ADMIN' WHERE id = ?", [us…
+     61|   const created = await mutate('post', path, { ...event, code: ' ' + c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

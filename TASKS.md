@@ -114,3 +114,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1 attribution GREEN: new Codex commits require codex@openai.com; historical validation uses the ancestry of the last legacy commit. RED 384cec7. See reports/tdd/M1-attribution-green.txt.
 - M3 auth RED: four HTTP integration tests reached the app with the dedicated MySQL schema verified. All four failed on missing routes (404). See reports/tdd/M3-auth-red.txt.
 - M3 auth GREEN: registration, login, session lookup, CSRF checks and logout revocation passed against MySQL. Full database suite passed 6/6 before adding M4 tests. Typecheck, lint and build passed. Managed-shell unit run: 7 passed; 10 Git hook fixtures stopped at git init. See reports/tdd/M3-auth-green.txt.
+- M4 events RED: anonymous discovery and ordinary-user writes returned 404 instead of 401 and 403. See reports/tdd/M4-events-red.txt.
