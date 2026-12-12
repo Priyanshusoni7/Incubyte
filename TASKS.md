@@ -109,3 +109,5 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - P01-P04/P08: reviewed foundation source, hook and workflow, six chronological RED/GREEN pairs and saved phase evidence. Root 25ecf35 follows the assessment receipt documented in REQUIREMENTS.md. Local hook points to the tracked executable. Coverage percentage was not measured.
 - P05-P07/P09-P10: README and AI reflection started; final walkthrough, setup rehearsal, screenshots, final test report and submission audit remain open. Conversation preservation is user-managed. Deployment is optional.
 - M1.8 verification and review performed. The remaining gate item is committing this report and verifying its push. Stop before M2 for approval.
+
+- M1 attribution follow-up, RED: the two new-message tests failed as expected. The current policy rejects codex@openai.com and accepts the previous address. See reports/tdd/M1-attribution-red.txt. The existing hook also enforces the previous address on the RED commit itself.

@@ -1,0 +1,47 @@
+Command: node node_modules/vitest/vitest.mjs run tests/unit/codex-attribution.test.mjs
+Exit: 1
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ Γ¥» tests/unit/codex-attribution.test.mjs (2 tests | 2 failed) 16ms
+   ├ù accepts the Codex profile email for a new commit 12ms
+   ├ù rejects the legacy Codex email for a new commit 1ms
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 2 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/unit/codex-attribution.test.mjs > accepts the Codex profile email for a new commit
+AssertionError: expected [Function] to not throw an error but 'Error: Include the AI coauthor traileΓÇª' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: Include the AI coauthor trailer after exactly two empty lines."
+
+ Γ¥» tests/unit/codex-attribution.test.mjs:7:65
+      5|
+      6| it('accepts the Codex profile email for a new commit', () => {
+      7|   expect(() => inspectMessage(message('codex@openai.com'))).not.toThroΓÇª
+       |                                                                 ^
+      8| });
+      9|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/2]ΓÄ»
+
+ FAIL  tests/unit/codex-attribution.test.mjs > rejects the legacy Codex email for a new commit
+AssertionError: expected [Function] to throw an error
+ Γ¥» tests/unit/codex-attribution.test.mjs:11:72
+      9|
+     10| it('rejects the legacy Codex email for a new commit', () => {
+     11|   expect(() => inspectMessage(message('AI@users.noreply.github.com')))ΓÇª
+       |                                                                        ^
+     12| });
+     13|
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/2]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  23:40:17
+   Duration  459ms (transform 38ms, setup 0ms, import 69ms, tests 16ms, environment 0ms)
