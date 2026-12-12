@@ -9,6 +9,7 @@
   "scripts": {
     "test": "vitest run tests/unit",
     "test:db": "node scripts/test-db.mjs",
+    "migrate:test": "node --env-file-if-exists=.env scripts/migrate-test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "build": "tsc",

@@ -1,0 +1,7 @@
+Command: npm run test:db
+Exit: 0
+Vitest: 2 test files passed, 2 tests passed. Includes the migration rerun and data preservation test.
+
+Regression command: npm run check (exit 1 in desktop sandbox).
+Typecheck and lint passed. Unit tests: 5 passed, 10 failed during temporary Git repository setup at git init before their assertions ran.
+Separate build command: npm run build (exit 0).
