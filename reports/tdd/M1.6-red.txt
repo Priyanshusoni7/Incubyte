@@ -1,0 +1,39 @@
+Command: npm run test:db
+Exit: 1
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> incubyte-ticket-booking@0.1.0 test:db
+> node scripts/test-db.mjs
+
+
+ RUN  v4.1.12 <repo>
+
+ Γ¥» tests/db/migrations.test.mjs (1 test | 1 failed) 1242ms
+   ├ù applies a numbered migration once and preserves its data on the next run 1241ms
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  tests/db/migrations.test.mjs > applies a numbered migration once and preserves its data on the next run
+AssertionError: migration must create its table in the dedicated schema: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ Γ¥» tests/db/migrations.test.mjs:25:79
+     23|     const [tables] = await db.execute(
+     24|       'SELECT table_name FROM information_schema.tables WHERE table_scΓÇª
+     25|     expect(tables, 'migration must create its table in the dedicated sΓÇª
+       |                                                                               ^
+     26|     await db.query('INSERT INTO ' + table + ' VALUES (17)');
+     27|     expect(migrate()).toBe(0);
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:55:13
+   Duration  2.40s (transform 102ms, setup 0ms, import 1.08s, tests 1.32s, environment 0ms)
