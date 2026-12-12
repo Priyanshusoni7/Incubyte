@@ -28,14 +28,14 @@
       RED/GREEN/push. Typecheck/lint/build.
 - [x] M1.6 Native MySQL verification entry point and migration location; missing
       configuration explicitly PENDING; no MySQL correctness claims from mocks.
-- [ ] M1.7 Local hook setup and CI reuse lightweight validators/check commands.
+- [x] M1.7 Local hook setup and CI reuse lightweight validators/check commands.
 - [ ] M1.8 Full available verification, independent review, assessment audit,
       status/report commit, push; STOP FOR USER APPROVAL.
 
 ### M1 database-dependent verification
 - [x] MySQL connection/version and isolated test database safety check.
 - [x] Real migration ledger/schema execution and data persistence across runner restarts.
-- [ ] Transaction rollback and separate-connection locking verification.
+- [x] Foundation-level transaction rollback and separate-connection locking probe (see M1.8).
 Schema/transaction behavior cannot receive a verified GREEN until actual MySQL
 tests run. Do not bypass genuine TDD to implement untested database functionality.
 
@@ -99,3 +99,13 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M1 readiness: automated stage, commit and push verified through 19cefab. Use the human-assisted fallback only for restricted operations. The real DB connection suite passed (1/1).
 - M1.6: RED 2404387 and GREEN 2790e05 pushed. MySQL 2/2 passed. Local PowerShell regression passed all 15 unit tests, typecheck, lint and build.
 - M1.7: local hook path verified as .githooks. CI configuration prepared; first hosted run pending.
+
+### 2026-12-12 - M1.8 foundation review at b7f166b
+
+- Verified GitHub main at b7f166b. [Foundation checks run 49006110044](https://github.com/Priyanshusoni7/Incubyte/actions/runs/49006110044) completed successfully. The workflow checks full history and runs the database-independent suite. Hosted MySQL is pending.
+- Local verification: commit audit passed all 15 commits. Typecheck, lint and standalone build exited 0. In this managed shell, 5 of 15 unit tests passed and 10 stopped at temporary repository setup (`git init` returned 1). The earlier user-terminal run passed all 15, and CI passed on this revision.
+- Local `npm run test:db` passed both tests: connection to the dedicated schema and repeated migration execution preserving data. A separate two-connection InnoDB probe verified the selected schema on both connections, changed a row inside an open transaction, observed MySQL error 3572 on the competing NOWAIT lock, then rolled back. The second connection acquired the lock and read the original quantity. The probe removed its uniquely named table.
+- R01-R02: Express liveness, JSON 404, backend build and MySQL foundation verified. R03-R19: feature APIs, business transactions and SPA planned for M2-M7. The lock probe covers MySQL behavior only. Failure/recovery and checksum rejection in the migration runner still lack dedicated integration tests.
+- P01-P04/P08: reviewed foundation source, hook and workflow, six chronological RED/GREEN pairs and saved phase evidence. Root 25ecf35 follows the assessment receipt documented in REQUIREMENTS.md. Local hook points to the tracked executable. Coverage percentage was not measured.
+- P05-P07/P09-P10: README and AI reflection started; final walkthrough, setup rehearsal, screenshots, final test report and submission audit remain open. Conversation preservation is user-managed. Deployment is optional.
+- M1.8 verification and review performed. The remaining gate item is committing this report and verifying its push. Stop before M2 for approval.
