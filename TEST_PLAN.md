@@ -1,8 +1,7 @@
 # Test strategy and evidence
 
 All tests below are plans until executed. TASKS.md distinguishes VERIFIED, PENDING
-and NOT STARTED. Use only the ignored local configuration for authenticated MySQL checks. Unit/HTTP/tooling
-checks can proceed; real migrations/persistence/transaction/race tests cannot.
+and NOT STARTED. Use the ignored local configuration for MySQL 8.0.40 integration checks. Run database writes only in the dedicated test schema.
 
 ## Test layers and IDs
 | IDs | Cases and expected observable behavior |

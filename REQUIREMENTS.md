@@ -50,7 +50,7 @@ VERIFIED = evidence identifies an actual passing run. Mapping is not completion.
 
 ## Approved decisions (not additional claims about the PDF)
 
-- Express + TypeScript, React + TypeScript + Tailwind, MySQL 8.4/InnoDB; no Docker.
+- Express + TypeScript, React + TypeScript + Tailwind, MySQL 8.0.40/InnoDB; no Docker.
 - UTC/offset timestamps. Eligibility strictly before start; inclusive search bounds.
 - INR, nonnegative exact prices including free events; totals are server-calculated.
 - Trim/uppercase event codes, unique even after soft deletion. Email normalization

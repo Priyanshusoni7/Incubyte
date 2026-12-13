@@ -1,65 +1,97 @@
-# Box Office — Event Ticket Booking
+# Box Office
 
-A React and TypeScript ticketing application backed by Express and MySQL. Sign in to search upcoming events, choose a ticket quantity, review your bookings or cancel before the event starts. Administrators can create, edit and remove events and add seats.
+Box Office is an event-ticket marketplace for customers and event organizers. Customers discover events, book available seats and manage their tickets. Organizers publish events and see how sales, cancellations and remaining inventory affect each listing.
 
-## Run locally
+## What you can do
 
-Use Node 24.15.x and MySQL 8.0.40 with InnoDB. Run all commands from the repository root.
+| Area | Capabilities |
+|---|---|
+| Customer booking | Register, sign in, search upcoming events by name, venue, category, dates and price, choose a quantity, view personal bookings and cancel before an event starts. |
+| Event management | Administrators create, edit and soft-delete events, enforce unique event codes and add inventory. Booking and cancellation update inventory atomically. |
+| Discovery and engagement | Detail pages, category browsing, availability indicators and lightweight recommendations help customers find alternatives. A private wishlist keeps saved listings current. |
+| Sold-out events | A separate FIFO waitlist offers released seats in join order. Customers can leave or claim an opportunity. The application refreshes notices on focus and every 15 seconds. |
+| After booking | Confirmation records the purchase reference and historical total. Customers can print a digital pass with a reference QR or save it as PDF. Cancelled passes retain their history. |
+| Business analytics | Admins can inspect retained revenue, confirmed bookings, tickets sold, cancellations, occupancy, event rankings and daily activity from actual booking records. |
 
-1. Create an empty application schema and a separate schema named `incubyte1_test`. Give your local database account access to those two schemas.
-2. Copy `.env.example` to `.env`. Fill in the MySQL host, port, user, password and schema names. Set `PORT=3000`, `APP_ORIGIN=http://localhost:3000` and a random `JWT_SECRET` of at least 32 bytes. Generate one locally with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
-3. In MySQL Workbench select your **empty application schema** and execute all numbered SQL files in `backend/migrations/` in numeric order, once. The test migration command below targets only the dedicated test schema.
-4. Install dependencies, migrate the test schema, build both applications and start the server.
+## Architecture and stack
+
+```mermaid
+flowchart TD
+  Browser["Customer or administrator browser"] -->|Page and assets| Express["Express HTTP server"]
+  Express --> SPA["Vite-built React and Tailwind SPA"]
+  Browser -->|Same-origin API| Middleware["Origin, CSRF and JSON checks"]
+  Middleware --> Auth["Authentication and role checks"]
+  Auth --> Events["Event management and discovery"]
+  Auth --> Tickets["Booking, cancellation and waitlist"]
+  Auth --> Market["Wishlist and analytics"]
+  Auth -->|Users and session versions| DB[(MySQL InnoDB)]
+  Events --> DB
+  Tickets -->|Transactions and row locks| DB
+  Market --> DB
+```
+
+React, TypeScript and Tailwind run in the browser. One Node.js/Express application serves the built frontend and REST API. It uses parameterized SQL through mysql2. Passwords use Argon2id. Login sets a 30-minute HttpOnly JWT cookie; protected requests verify claims and check the current user in MySQL. Inventory operations lock the event row before changing seats, bookings or queue membership.
+
+## Local setup
+
+1. Install Node.js 24.15.x with npm, Git, and MySQL 8.0.40 with InnoDB. Clone the repository and enter it.
+
+   ```powershell
+   git clone https://github.com/Priyanshusoni7/Incubyte.git
+   cd Incubyte
+   npm ci
+   Copy-Item .env.example .env
+   ```
+
+2. Create an empty application schema (for example, `incubyte1`) and a separate `incubyte1_test` schema. Grant your local application account table and migration privileges on those schemas. Set these values in the ignored local `.env`:
+
+   | Settings | Local values |
+   |---|---|
+   | `NODE_ENV`, `PORT`, `APP_ORIGIN` | `development`, `3000`, `http://127.0.0.1:3000`. Open this exact origin in the browser. |
+   | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` | Your MySQL connection settings. |
+   | `DB_NAME`, `DB_TEST_NAME` | Application schema and `incubyte1_test`, respectively. |
+   | `JWT_SECRET` | Generate locally with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`. Keep the value private. |
+   | `JWT_ISSUER`, `JWT_AUDIENCE` | `incubyte-ticket-booking`, `incubyte-ticket-booking-web`. |
+
+3. In MySQL Workbench, select the **empty application schema** and run SQL files **001 through 007** from [backend/migrations](backend/migrations) once, in numeric order. Migration 006 adds five sample events; 007 creates the waitlist. On an existing installation, apply only outstanding migrations. The server does not migrate a schema on startup.
+4. From the repository root, initialize the dedicated test schema, build the frontend and backend, then start Express.
+
+   ```powershell
+   npm run migrate:test
+   npm run build
+   npm start
+   ```
+
+5. Open [Box Office locally](http://127.0.0.1:3000). Register through **Create an account**. To access **Manage**, register your own account first, then run the following in the **application schema** with your registered email. Verify one row changed and refresh the page.
+
+   ```sql
+   UPDATE users SET role = 'ADMIN' WHERE email = 'your-registered-email@example.com';
+   ```
+
+## Testing
 
 ```powershell
-npm ci
-npm run migrate:test
-npm run build
-npm start
+npm run check
+npm run test:db
+npm run audit:commits
 ```
 
-Open [Box Office](http://localhost:3000) using the same origin configured above. Express serves both the API and the compiled React application. After frontend changes, run `npm run build:web` and reload. After backend changes, rebuild and restart.
+The first command typechecks, lints, builds and runs the database-independent suite. The second runs real MySQL integration tests. The third validates attribution and TDD evidence in Git history. [Comprehensive test report](TEST_REPORT.md) · [Requirement and API mapping](REQUIREMENTS.md)
 
-### Administrator access
+## Development approach
 
-Register your own account through the application. In the application schema, run the statement below with your registered email, verify that exactly one row changed, and reload the application.
-
-```sql
-UPDATE users SET role = 'ADMIN' WHERE email = 'your-registered-email@example.com';
-```
-
-## Behavior
-
-- Search combines name, venue, category, time range and INR price range. Sold-out events remain visible.
-- Booking stores the price at purchase. Booking and cancellation acquire the event row lock and commit the booking record and inventory change together. Cancellation restores tickets once. Soft deletion retains booking history.
-- Passwords use Argon2id. Login sets an HttpOnly cookie containing a signed 30-minute JWT. Protected requests check the current database role and authentication version. Logout revokes existing sessions.
-- See [API contracts](REQUIREMENTS.md), [architecture](ARCHITECTURE.md) and the [feature-level test evidence](reports/tdd/).
-
-
-## Marketplace and digital tickets
-
-- **Discover and save.** Browse by category or combine search filters. Each event has a linkable detail page with its schedule, venue, pricing and organizer-supplied description and highlights. A user/event composite key keeps saved events private and prevents duplicates. Saved events show live inventory, including unavailable listings.
-- **Book and take your pass.** Confirmation shows the purchase reference, quantity and historical total. Open the digital ticket from confirmation or My bookings. Its QR encodes the booking reference locally. Use Print ticket and choose Save as PDF for a downloadable copy. Cancelled passes are labelled and omit the QR.
-- **Understand demand.** Admin analytics aggregate confirmed revenue, ticket sales, available inventory, cancellations, occupancy and daily booking activity from MySQL. Revenue uses the price recorded at purchase. Daily figures group bookings by UTC booking date and show revenue still confirmed.
-- **Discovery rules.** Featured placement uses the earliest available event. Five or fewer remaining seats show limited availability; five or more confirmed ticket sales over the previous 24 hours qualify an otherwise available listing as selling fast. Similar listings favor the same category. Recommendations use confirmed booking categories without external services.
-- **Sample catalog.** Migration 006 adds five clearly identified sample listings with future dates in music, workshops, culture, comedy and film. Existing installations with migrations 001–003 applied should run only 004–006 in numeric order on the application schema. Test schemas use the existing test migration command.
-
-## Verification
-
-Run `npm run check` for type checking, lint, the production build and unit tests. Run `npm run test:db` after migrating the dedicated test schema. Run `npm run audit:commits` for the full-history audit. See the [test report](reports/verification.md).
+I mapped the assessment requirements to API contracts and testable business rules, then divided the work into foundation, authentication, event management, booking and frontend milestones. We recorded failing feature tests in RED commits, implemented the corresponding behavior in GREEN commits and refactored where warranted. Once the core journeys worked, I selected extensions that addressed concrete customer and organizer needs, including released-seat allocation, printable tickets and revenue reporting.
 
 ## My AI Usage
 
-I used Codex in ChatGPT Work Mode for requirement mapping, feature tests, implementation, debugging and verification. The Git history records failing feature tests before their implementations. AI assistance helped identify concurrency cases such as two buyers requesting the last seat. One generated verification command ran Vitest outside npm and broke three database preflight tests. Running through npm restored their expected environment and all three passed. Complete conversation preservation is managed separately by the assessment author.
+I used ChatGPT for requirement analysis, ideation, product strategy and prompt engineering. It helped me weigh feature ideas, establish constraints and turn decisions into implementation instructions. I used OpenAI Codex for implementation, frontend development, automated testing, debugging and technical documentation. I directed the work, selected features, approved decisions and personally reviewed application behavior.
+
+Separating planning from implementation gave Codex a defined scope and reduced ambiguity and unnecessary development. Human verification mattered: the auth tests supplied a signing secret and used an initialized test schema, while my first local registration attempt used an empty application schema. Reviewing that failure exposed a setup gap that passing tests alone could not catch. The setup instructions now distinguish the two databases and require an explicit browser origin and signing secret.
+
 ## Screenshots
 
-These screenshots document the original booking journey. Updated marketplace and pass screenshots await visual review.
+![Event discovery](reports/screenshots/discovery.png)
 
-![Discover events on desktop](reports/screenshots/discovery.png)
+[Sign in](reports/screenshots/sign-in.png) · [Admin controls](reports/screenshots/admin.png) · [My bookings](reports/screenshots/bookings.png) · [Mobile discovery](reports/screenshots/mobile.png)
 
-[Sign in](reports/screenshots/sign-in.png) · [Administrator controls](reports/screenshots/admin.png) · [My bookings](reports/screenshots/bookings.png) · [Mobile discovery](reports/screenshots/mobile.png)
-## Sold-out event waitlist
-
-Join a sold-out event from discovery or event details, then open **My waitlist** to see your position, leave, or claim a seat. An in-app notice refreshes every 15 seconds and when the window regains focus. When cancellations or an admin seat addition release inventory, the earliest members have priority for one ticket each. Surplus seats remain open to other buyers. Priority lasts until booking, leaving, event removal or event start.
-
-The queue uses a unique user/event membership and a database sequence for ordering. Joining, leaving and booking serialize on the same event row lock. A successful booking consumes membership in the inventory transaction. For an existing installation through migration 006, apply only `backend/migrations/007_event_waitlist.sql` to the application schema.
+These images show the earlier booking interface.

@@ -16,7 +16,7 @@
 
 ## Technology and scope
 - Backend: TypeScript + Express. Frontend: React + TypeScript, HTML5, CSS3, Tailwind.
-- Database: persistent MySQL 8.4/InnoDB, parameterized SQL and versioned migrations.
+- Database: persistent MySQL 8.0.40/InnoDB, parameterized SQL and versioned migrations.
 - No Docker or Docker Compose at this stage, including CI service containers.
 - One backend, feature modules for auth, events and bookings. Use focused services
   and repositories; avoid unnecessary dependencies, layers and frameworks.
@@ -74,7 +74,7 @@
 
 ## Git, attribution and pushes
 - The agent owns development, testing, reviews, debugging, documentation and compliance.
-  Use authorized automated Git operations when available. For restricted Git writes,
+  The agent stages, commits and pushes each increment when authorized execution is available. For restricted Git writes,
   pushes, hook configuration or installs, show USER ACTION REQUIRED and one ready-to-paste
   PowerShell block with the reason. Stage only relevant paths and inspect the index for
   unrelated files/secrets. Check each exit code before dependent commands.

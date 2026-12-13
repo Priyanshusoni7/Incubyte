@@ -9,8 +9,8 @@ let writes;
 
 beforeEach(async () => {
   vi.resetModules();
-  history.replaceState(null,'','/');
-  document.body.innerHTML = '<div id="root"></div>';
+  globalThis.history.replaceState(null,'','/');
+  globalThis.document.body.innerHTML = '<div id="root"></div>';
   writes = [];
   vi.stubGlobal('fetch', vi.fn(async (path, options = {}) => {
     if (options.method === 'POST') {

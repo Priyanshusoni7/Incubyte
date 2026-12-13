@@ -16,7 +16,7 @@ Express was chosen over NestJS (more framework ceremony) and FastAPI (second
 language). Direct SQL exposes transaction behavior clearly for this small domain.
 
 ## MySQL schema (planned; real migration verification requires connectivity)
-Engine InnoDB, utf8mb4. Dates DATETIME(3) in UTC; connection timezone UTC.
+Target MySQL 8.0.40 with InnoDB and utf8mb4. Store DATETIME(3) in UTC and set the connection timezone to UTC.
 UUIDs CHAR(36) ASCII/binary. Explicit collation/normalization for business keys.
 
 | Table | Columns and constraints |
