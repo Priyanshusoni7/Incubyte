@@ -32,7 +32,11 @@ export async function saveEvent(data: Metadata, options: { seats: number } | { i
           [id, ...values, options.seats]);
       } else {
         id = options.id;
-        await eventRow(connection, id, true);
+        const current = await eventRow(connection, id, true);
+        if (current.startsAt.getTime() !== data.startsAt.getTime()) {
+          const [confirmed] = await connection.execute<RowDataPacket[]>("SELECT id FROM bookings WHERE event_id=? AND status='confirmed' LIMIT 1", [id]);
+          if (confirmed.length) throw new HttpError(409, 'START_LOCKED', 'Confirmed bookings prevent changing the start time.');
+        }
         await connection.execute('UPDATE events SET code=?,name=?,venue=?,category=?,starts_at=?,ticket_price=? WHERE id=?', [...values, id]);
       }
       return eventRow(connection, id);
@@ -47,7 +51,8 @@ export async function saveEvent(data: Metadata, options: { seats: number } | { i
 export async function addSeats(id: string, seats: number) {
   return transaction(async connection => {
     const event = await eventRow(connection, id, true);
-    if (event.seatsAvailable + seats > 2147483647)
+    const [[reserved]] = await connection.execute<RowDataPacket[]>("SELECT COALESCE(SUM(tickets),0) AS seats FROM bookings WHERE event_id=? AND status='confirmed'", [id]);
+    if (event.seatsAvailable + seats + Number(reserved.seats) > 2147483647)
       throw new HttpError(409, 'INVENTORY_LIMIT', 'Seat count exceeds the supported limit.');
     await connection.execute('UPDATE events SET seats_available=seats_available+? WHERE id=?', [seats, id]);
     return eventRow(connection, id);

@@ -1,0 +1,15 @@
+Command: npm run test:db
+Exit: 0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> incubyte-ticket-booking@0.1.0 test:db
+> node scripts/test-db.mjs
+
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+
+ Test Files  5 passed (5)
+      Tests  11 passed (11)
+   Start at  11:36:20
+   Duration  2.65s (transform 281ms, setup 0ms, import 1.41s, tests 4.19s, environment 0ms)
