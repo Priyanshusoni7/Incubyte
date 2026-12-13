@@ -118,3 +118,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M4 events GREEN: protected discovery and five combined filters, admin create/edit/delete/add-seats, unique codes and soft deletion passed integration checks. MySQL suite 8/8 before booking RED; typecheck, lint and build passed. Managed-shell unit run: 7 passed, 10 blocked at fixture git init. Confirmed-booking start-time guard follows with the bookings schema. See reports/tdd/M4-events-green.txt.
 - M5/M6 booking and cancellation RED: three MySQL-backed scenarios failed at the missing booking endpoint. See reports/tdd/M5-bookings-red.txt.
 - M5/M6 booking GREEN: real MySQL suite passed, including exact historical totals, final-seat contention, ownership and concurrent cancellation. Typecheck, lint and build passed. See reports/tdd/M5-bookings-green.txt.
+- UI RED: the public entry page returns 404. See reports/tdd/UI-red.txt.
