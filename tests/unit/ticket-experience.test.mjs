@@ -47,3 +47,22 @@ it('lets a customer keep a booking after opening cancellation confirmation', asy
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   expect(writes).toHaveLength(0);
 });
+
+it('product journey: opens event details and offers a wishlist action', async () => {
+  fireEvent.click(screen.getByRole('link', {name: /event details|view details/i}));
+  expect(await screen.findByRole('button', {name: /save event|remove from wishlist/i})).toBeDefined();
+  expect(screen.getByText(event.venue)).toBeDefined();
+});
+
+it('product journey: a successful booking opens a confirmation and printable pass', async () => {
+  const previous = globalThis.fetch;
+  vi.stubGlobal('fetch', (path, options) => path === '/api/events/ev-1/book'
+    ? Promise.resolve(Response.json({...booking,eventId:event.id,tickets:1,totalPrice:event.ticketPrice}))
+    : previous(path,options));
+  fireEvent.click(screen.getByRole('button', {name:/book tickets|review booking/i}));
+  fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button',{name:/confirm booking/i}));
+  expect(await screen.findByRole('heading',{name:/booking confirmed/i})).toBeDefined();
+  fireEvent.click(screen.getByRole('button',{name:/view digital ticket/i}));
+  expect(await screen.findByText(booking.id)).toBeDefined();
+  expect(screen.getByRole('button',{name:/print ticket/i})).toBeDefined();
+});

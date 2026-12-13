@@ -1,0 +1,6 @@
+Command: node node_modules/vitest/vitest.mjs run tests/unit/ticket-experience.test.mjs -t "product journey:"
+Exit: 1
+Γ¥» tests/unit/ticket-experience.test.mjs (4 tests | 2 failed | 2 skipped) 1298ms
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name `/event details|view details/i`
+TestingLibraryElementError: Unable to find role="heading" and name `/booking confirmed/i`
+Tests  2 failed | 2 skipped (4)
