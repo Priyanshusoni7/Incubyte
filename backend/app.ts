@@ -9,6 +9,7 @@ import { handleError, protectMutations } from './http.js';
 import { marketplace } from './marketplace.js';
 
 export const app = express();
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 app.use('/api', protectMutations, express.json({ limit: '16kb' }));
 app.use('/api/auth', auth);
 app.use('/api/events', events);

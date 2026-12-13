@@ -7,13 +7,16 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 const settings = process.env;
 const keys = ['DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'DB_TEST_NAME'];
 const missing = keys.filter(key => !settings[key]);
-if (missing.length) {
+if (settings.NODE_ENV === 'production') {
+  console.error('Database tests require a non-production environment.');
+  process.exitCode = 1;
+} else if (missing.length) {
   console.error('PENDING: missing ' + missing.join(', '));
   process.exitCode = 2;
 } else if (!/^\d+$/.test(settings.DB_PORT) || +settings.DB_PORT < 1 || +settings.DB_PORT > 65535) {
   console.error('Invalid database port.');
   process.exitCode = 1;
-} else if (settings.DB_TEST_NAME !== 'incubyte1_test' || settings.DB_NAME === settings.DB_TEST_NAME) {
+} else if (settings.DB_TEST_NAME !== 'incubyte1_test' || settings.DB_NAME.toLowerCase() === settings.DB_TEST_NAME) {
   console.error('Unsafe test schema.');
   process.exitCode = 1;
 } else {

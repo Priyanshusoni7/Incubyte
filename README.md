@@ -53,7 +53,7 @@ React, TypeScript and Tailwind run in the browser. One Node.js/Express applicati
    | `JWT_SECRET` | Generate locally with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`. Keep the value private. |
    | `JWT_ISSUER`, `JWT_AUDIENCE` | `incubyte-ticket-booking`, `incubyte-ticket-booking-web`. |
 
-3. In MySQL Workbench, select the **empty application schema** and run SQL files **001 through 007** from [backend/migrations](backend/migrations) once, in numeric order. Migration 006 adds five sample events; 007 creates the waitlist. On an existing installation, apply only outstanding migrations. The server does not migrate a schema on startup.
+3. Start with an empty application database. Startup applies the numbered SQL migrations before serving requests. Migration 006 inserts five sample events. Restarts skip recorded migrations. Existing manually initialized local databases retain their manual workflow. Production refuses to modify a populated database without migration history.
 4. From the repository root, initialize the dedicated test schema, build the frontend and backend, then start Express.
 
    ```powershell

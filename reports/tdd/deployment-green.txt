@@ -1,0 +1,3 @@
+Command: npm run check and disposable production startup probe
+Exit: 0
+Typecheck, lint, build and unit suite passed. Empty schema initialized, restart retained ledger, catalogue and account. CSRF, login, secure cookie and admin promotion passed.
