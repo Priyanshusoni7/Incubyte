@@ -120,3 +120,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M5/M6 booking GREEN: real MySQL suite passed, including exact historical totals, final-seat contention, ownership and concurrent cancellation. Typecheck, lint and build passed. See reports/tdd/M5-bookings-green.txt.
 - UI RED: the public entry page returns 404. See reports/tdd/UI-red.txt.
 - UI GREEN: React SPA serves registration, login, discovery, booking, cancellation and event administration. Public HTML and linked JavaScript bundle test passed. Browser journeys and screenshots pending.
+- M7: verified frontend push 5557bb3, hosted checks, 11 MySQL tests, 26-commit audit and Chrome booking/admin flow. See reports/verification.md and README screenshots. Conversation exports and submission are user-managed.
