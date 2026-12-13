@@ -1,0 +1,10 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/events.test.mjs
+Exit: 0
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:32:45
+   Duration  1.16s (transform 100ms, setup 0ms, import 310ms, tests 597ms, environment 0ms)

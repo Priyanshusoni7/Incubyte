@@ -1,4 +1,4 @@
-import mysql, { type Pool } from 'mysql2/promise';
+import mysql, { type Pool, type PoolConnection } from 'mysql2/promise';
 
 let pool: Pool | undefined;
 export function database(): Pool {
@@ -10,4 +10,18 @@ export function database(): Pool {
     user: DB_USER, password: DB_PASSWORD, timezone: 'Z', connectionLimit: 10 });
   pool.on('connection', connection => connection.query("SET time_zone = '+00:00'"));
   return pool;
+}
+
+export async function transaction<T>(work: (connection: PoolConnection) => Promise<T>): Promise<T> {
+  const connection = await database().getConnection();
+  try {
+    await connection.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+    await connection.beginTransaction();
+    const result = await work(connection);
+    await connection.commit();
+    return result;
+  } catch (error) {
+    try { await connection.rollback(); } catch { connection.destroy(); }
+    throw error;
+  } finally { connection.release(); }
 }

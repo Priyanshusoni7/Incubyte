@@ -1,10 +1,12 @@
 import express from 'express';
 import { auth } from './auth/routes.js';
+import { events } from './events/routes.js';
 import { handleError, protectMutations } from './http.js';
 
 export const app = express();
 app.use('/api', protectMutations, express.json({ limit: '16kb' }));
 app.use('/api/auth', auth);
+app.use('/api/events', events);
 app.get('/health', (_request, response) => {
   response.json({ status: 'ok' });
 });
