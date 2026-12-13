@@ -1,0 +1,5 @@
+Command: node node_modules/vitest/vitest.mjs run tests/unit/ticket-experience.test.mjs
+Exit: 1
+TestingLibraryElementError: Unable to find role="dialog"
+TestingLibraryElementError: Unable to find role="dialog"
+      Tests  2 failed (2)
