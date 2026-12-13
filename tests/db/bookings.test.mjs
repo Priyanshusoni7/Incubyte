@@ -99,3 +99,38 @@ it('sells the final seat to one of two concurrent buyers', async () => {
   const [[row]] = await db.execute('SELECT COUNT(*) AS count FROM bookings WHERE event_id=?', [id]);
   expect(row.count).toBe(1);
 });
+
+it('marketplace: event details return current price and availability', async () => {
+  const id = await fixture(4);
+  const response = await request(app).get('/api/events/' + id).set('Cookie', owner).expect(200);
+  expect(response.body).toMatchObject({ id, category: 'Music', seatsAvailable: 4, ticketPrice: '0.10' });
+});
+
+it('marketplace: wishlist is idempotent, private and reflects live inventory', async () => {
+  const id = await fixture(2);
+  const path = '/api/wishlist/' + id;
+  const change = method => request(app)[method](path).set('Origin', origin)
+    .set('X-CSRF-Protection', '1').set('Cookie', owner).send({});
+  const saved = cookie => request(app).get('/api/wishlist').set('Cookie', cookie);
+  await change('put').expect(204);
+  await change('put').expect(204);
+  await book(id, 1).expect(201);
+  expect((await saved(owner).expect(200)).body.events).toEqual([expect.objectContaining({ id, seatsAvailable: 1 })]);
+  expect((await saved(guest).expect(200)).body.events).toEqual([]);
+  await change('delete').expect(204);
+  expect((await saved(owner).expect(200)).body.events).toEqual([]);
+});
+
+it('marketplace: admin analytics separate retained revenue and cancelled tickets', async () => {
+  const id = await fixture(5);
+  await book(id, 2).expect(201);
+  const released = await book(id, 1).expect(201);
+  await cancel(released.body.id).expect(200);
+  const analytics = () => request(app).get('/api/admin/analytics').set('Cookie', guest);
+  await analytics().expect(403);
+  await db.execute("UPDATE users SET role='ADMIN' WHERE id=?", [users[1]]);
+  const { body } = await analytics().expect(200);
+  expect(body.events.find(row => row.id === id)).toMatchObject({
+    revenue: '0.20', confirmedBookings: 1, ticketsSold: 2, cancelledBookings: 1, seatsAvailable: 3, occupancy: 40
+  });
+});

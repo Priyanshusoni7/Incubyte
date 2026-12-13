@@ -1,0 +1,7 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/bookings.test.mjs -t marketplace:
+Exit: 1
+Γ¥» tests/db/bookings.test.mjs (6 tests | 3 failed | 3 skipped) 599ms
+Error: expected 200 "OK", got 404 "Not Found"
+Error: expected 204 "No Content", got 404 "Not Found"
+Error: expected 403 "Forbidden", got 404 "Not Found"
+Tests  3 failed | 3 skipped (6)

@@ -123,3 +123,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - M7: verified frontend push 5557bb3, hosted checks, 11 MySQL tests, 26-commit audit and Chrome booking/admin flow. See reports/verification.md and README screenshots. Conversation exports and submission are user-managed.
 - Frontend redesign RED: booking and cancellation both issued a mutation without presenting a confirmation dialog. Two focused DOM tests failed on the missing dialog; see reports/tdd/UI-redesign-red.txt.
 - UI-redesign GREEN: responsive auth, discovery, bookings and admin screens; review dialogs and accessible error feedback. Focused checks passed. See reports/tdd/UI-redesign-green.txt.
+- Marketplace RED: event details, private wishlist and admin analytics endpoints return 404. See reports/tdd/marketplace-red.txt.
