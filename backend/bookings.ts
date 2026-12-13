@@ -35,7 +35,7 @@ bookings.post('/events/:id/book', requireUser, async (req, res) => {
   res.status(201).json(booking);
 });
 bookings.get('/bookings/me', requireUser, async (_req,res) => {
-  const [rows] = await database().execute<RowDataPacket[]>('SELECT b.*,e.name,e.venue,e.starts_at AS startsAt,(b.status="confirmed" AND e.starts_at>UTC_TIMESTAMP(3)) AS eligible FROM (SELECT '+details+' FROM bookings WHERE user_id=?) b JOIN events e ON e.id=b.eventId ORDER BY b.bookedAt DESC,b.id DESC', [res.locals.user.id]);
+  const [rows] = await database().execute<RowDataPacket[]>('SELECT b.*,e.name,e.venue,e.category,e.starts_at AS startsAt,(b.status="confirmed" AND e.starts_at>UTC_TIMESTAMP(3)) AS eligible FROM (SELECT '+details+' FROM bookings WHERE user_id=?) b JOIN events e ON e.id=b.eventId ORDER BY b.bookedAt DESC,b.id DESC', [res.locals.user.id]);
   res.json({ bookings: rows.map(({eligible,...row}) => ({...row,canCancel:Boolean(eligible)})) });
 });
 bookings.post('/bookings/:id/cancel', requireUser, async (req,res) => {

@@ -17,7 +17,7 @@ async function eventRow(connection: PoolConnection, id: string, lock = false) {
 export async function upcoming(query: unknown) {
   const { where, values } = searchFilter(query);
   const [events] = await database().execute<RowDataPacket[]>(
-    'SELECT ' + columns + ' FROM events WHERE ' + where + ' ORDER BY starts_at,id', values);
+    "SELECT " + columns + ", (SELECT CAST(COALESCE(SUM(tickets),0) AS UNSIGNED) FROM bookings WHERE event_id=events.id AND status='confirmed' AND booked_at>=UTC_TIMESTAMP()-INTERVAL 1 DAY) AS recentSales FROM events WHERE " + where + ' ORDER BY starts_at,id', values);
   return events;
 }
 

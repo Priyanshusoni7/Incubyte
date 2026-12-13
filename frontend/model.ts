@@ -1,6 +1,10 @@
 export type User = { email: string; role: string };
 export type EventItem = {
   id: string;
+  description?: string;
+  highlights?: string;
+  deletedAt?: string;
+  recentSales?: number;
   code: string;
   name: string;
   venue: string;
@@ -10,6 +14,8 @@ export type EventItem = {
   ticketPrice: string;
 };
 export type Booking = {
+  eventId?: string;
+  category?: string;
   id: string;
   name: string;
   venue: string;
@@ -20,7 +26,7 @@ export type Booking = {
   canCancel: boolean;
 };
 export type Values = Record<string, string>;
-export type View = "Discover" | "My bookings" | "Manage";
+export type View = "Discover" | "My bookings" | "Manage" | "My wishlist";
 export async function api<T>(
   path: string,
   method = "GET",

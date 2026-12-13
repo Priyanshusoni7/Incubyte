@@ -1,3 +1,4 @@
+import { Pass, Analytics, Suggestions, type Metrics } from "./product";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -33,6 +34,67 @@ function App() {
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [now, setNow] = useState(Date.now);
+  const [saved, setSaved] = useState<EventItem[]>([]),
+    [catalog, setCatalog] = useState<EventItem[]>([]);
+  const [detail, setDetail] = useState<EventItem | null>(null),
+    [pass, setPass] = useState<Booking | null>(null),
+    [confirmation, setConfirmation] = useState(false);
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const available = catalog.filter(
+    (e) => e.seatsAvailable > 0 && Date.parse(e.startsAt) > now,
+  );
+  const related = (id: string, category?: string) =>
+    available
+      .filter((e) => e.id !== id)
+      .sort(
+        (a, b) =>
+          Number(b.category === category) - Number(a.category === category),
+      );
+  useEffect(() => {
+    if (!user) return;
+    let active = true,
+      revision = 0;
+    async function route() {
+      const current = ++revision;
+      const match = /^#event\/([^/]+)$/.exec(location.hash);
+      if (!match) {
+        setDetail(null);
+        return;
+      }
+      try {
+        const row = await api<EventItem>(
+          "events/" + encodeURIComponent(decodeURIComponent(match[1])),
+        );
+        if (active && current === revision) {
+          setDetail(row);
+          setPass(null);
+          setError("");
+          setNotice("");
+        }
+      } catch (err) {
+        if (active && current === revision) {
+          setDetail(null);
+          setError(err instanceof Error ? err.message : "Event unavailable.");
+        }
+      }
+    }
+    void route();
+    window.addEventListener("hashchange", route);
+    return () => {
+      active = false;
+      window.removeEventListener("hashchange", route);
+    };
+  }, [user]);
+  function clearDetail() {
+    history.replaceState(null, "", location.pathname + location.search);
+    setDetail(null);
+  }
+  async function toggle(e: EventItem) {
+    const exists = saved.some((item) => item.id === e.id);
+    await api("wishlist/" + e.id, exists ? "DELETE" : "PUT");
+    setSaved((await api<{ events: EventItem[] }>("wishlist")).events);
+    setNotice(exists ? "Removed from wishlist." : "Saved to wishlist.");
+  }
   async function run(action: () => Promise<void>) {
     setBusy(true);
     setError("");
@@ -46,8 +108,17 @@ function App() {
     }
   }
   async function load(page: View, values: Values = filters) {
+    const [wishlist, historyRows, all] = await Promise.all([
+      api<{ events: EventItem[] }>("wishlist"),
+      api<{ bookings: Booking[] }>("bookings/me"),
+      api<{ events: EventItem[] }>("events/search?"),
+    ]);
+    setSaved(wishlist.events);
+    setBookings(historyRows.bookings);
+    setCatalog(all.events);
+    if (page === "Manage") setMetrics(await api<Metrics>("admin/analytics"));
+    if (page === "My wishlist") return;
     if (page === "My bookings") {
-      setBookings((await api<{ bookings: Booking[] }>("bookings/me")).bookings);
       return;
     }
     const q = new URLSearchParams();
@@ -58,6 +129,10 @@ function App() {
             key,
             key.startsWith("date") ? new Date(val).toISOString() : val,
           );
+    if (!q.size) {
+      setEvents(all.events);
+      return;
+    }
     setEvents(
       (await api<{ events: EventItem[] }>("events/search?" + q)).events,
     );
@@ -75,6 +150,8 @@ function App() {
   }, []);
   const go = (page: View) =>
     void run(async () => {
+      clearDetail();
+      setPass(null);
       setView(page);
       setEdit(null);
       setEvents([]);
@@ -105,6 +182,7 @@ function App() {
                 {(
                   [
                     "Discover",
+                    "My wishlist",
                     "My bookings",
                     ...(user.role === "ADMIN" ? ["Manage"] : []),
                   ] as View[]
@@ -125,6 +203,11 @@ function App() {
                 onClick={() =>
                   void run(async () => {
                     await api("auth/logout", "POST");
+                    clearDetail();
+                    setPass(null);
+                    setSaved([]);
+                    setCatalog([]);
+                    setMetrics(null);
                     setUser(null);
                     setView("Discover");
                     setFilters({});
@@ -213,19 +296,36 @@ function App() {
                 </button>
               </div>
             </section>
+          ) : pass ? (
+            <>
+              <Pass
+                booking={pass}
+                confirmation={confirmation}
+                show={() => setConfirmation(false)}
+                bookings={() => go("My bookings")}
+                discover={() => go("Discover")}
+              />
+              <Suggestions
+                title="More events to explore"
+                events={related(pass.eventId ?? "", pass.category)}
+              />
+            </>
           ) : (
             <>
               <div className="heading">
                 <h1>
-                  {view === "Discover"
-                    ? "Discover events"
-                    : view === "Manage"
-                      ? "Event management"
-                      : "My bookings"}
+                  {detail
+                    ? "Event details"
+                    : view === "Discover"
+                      ? "Discover events"
+                      : view === "Manage"
+                        ? "Event management"
+                        : view}
                 </h1>
               </div>
-              {view === "Discover" && (
+              {!detail && view === "Discover" && (
                 <Filters
+                  key={JSON.stringify(filters)}
                   initial={filters}
                   search={(v) =>
                     void run(async () => {
@@ -235,7 +335,32 @@ function App() {
                   }
                 />
               )}
-              {view === "Manage" && (
+              {!detail && view === "Discover" && (
+                <div className="chips">
+                  {[...new Set(catalog.map((e) => e.category))].map((c) => (
+                    <button
+                      key={c}
+                      aria-pressed={filters.category === c}
+                      onClick={() =>
+                        void run(async () => {
+                          const next = {
+                            ...filters,
+                            category: filters.category === c ? "" : c,
+                          };
+                          setFilters(next);
+                          await load(view, next);
+                        })
+                      }
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {!detail && view === "Manage" && metrics && (
+                <Analytics data={metrics} />
+              )}
+              {!detail && view === "Manage" && (
                 <Editor
                   key={edit?.id ?? "new"}
                   event={edit}
@@ -258,11 +383,15 @@ function App() {
                   }
                 />
               )}
-              {view === "My bookings" ? (
+              {!detail && view === "My bookings" ? (
                 <div className="list">
                   {bookings.map((b) => (
                     <BookingCard
                       key={b.id}
+                      pass={() => {
+                        setConfirmation(false);
+                        setPass(b);
+                      }}
                       booking={b}
                       now={now}
                       cancel={() =>
@@ -297,18 +426,37 @@ function App() {
                 </div>
               ) : (
                 <>
-                  <h2 className="sectiontitle">
-                    {view === "Manage"
-                      ? "Your event listings"
-                      : "Upcoming events"}{" "}
-                    <span>{busy ? "" : events.length}</span>
-                  </h2>
-                  <div className="cards">
-                    {events.map((e) => (
+                  {!detail && (
+                    <h2 className="sectiontitle">
+                      {view === "Manage"
+                        ? "Your event listings"
+                        : view === "My wishlist"
+                          ? "Saved events"
+                          : "Upcoming events"}{" "}
+                      <span>
+                        {busy
+                          ? ""
+                          : view === "My wishlist"
+                            ? saved.length
+                            : events.length}
+                      </span>
+                    </h2>
+                  )}
+                  <div className={detail ? "detailgrid" : "cards"}>
+                    {(detail
+                      ? [detail]
+                      : view === "My wishlist"
+                        ? saved
+                        : events
+                    ).map((e) => (
                       <EventCard
                         key={e.id}
                         event={e}
-                        admin={view === "Manage"}
+                        detail={!!detail}
+                        saved={saved.some((item) => item.id === e.id)}
+                        toggle={() => void run(() => toggle(e))}
+                        featured={available[0]?.id === e.id}
+                        admin={!detail && view === "Manage"}
                         now={now}
                         book={(tickets) =>
                           decide({
@@ -321,13 +469,23 @@ function App() {
                               price(e.ticketPrice, tickets),
                             confirm: "Confirm booking",
                             dismiss: "Go back",
-                            action: () =>
-                              refresh(
+                            action: async () => {
+                              const b = await api<Booking>(
                                 "events/" + e.id + "/book",
                                 "POST",
                                 { tickets },
-                                "Tickets booked. Find them in My bookings.",
-                              ),
+                              );
+                              clearDetail();
+                              setPass({
+                                ...b,
+                                name: e.name,
+                                venue: e.venue,
+                                startsAt: e.startsAt,
+                                category: e.category,
+                              });
+                              setConfirmation(true);
+                              await load("Discover");
+                            },
                           })
                         }
                         edit={() => {
@@ -363,13 +521,68 @@ function App() {
                       />
                     ))}
                   </div>
-                  {!busy && !error && !events.length && (
-                    <Empty title="No upcoming events">
-                      {view === "Manage"
-                        ? "Create an event above to publish a listing."
-                        : "Try a different venue, date or search term."}
-                    </Empty>
+                  {detail && (
+                    <Suggestions
+                      title={
+                        detail.seatsAvailable && !detail.deletedAt
+                          ? "Similar events"
+                          : "Available alternatives"
+                      }
+                      events={related(detail.id, detail.category)}
+                    />
                   )}
+                  {!detail &&
+                    view === "My wishlist" &&
+                    saved.some(
+                      (e) =>
+                        !e.seatsAvailable ||
+                        e.deletedAt ||
+                        Date.parse(e.startsAt) <= now,
+                    ) && (
+                      <Suggestions
+                        title="Available alternatives"
+                        events={related(
+                          "",
+                          saved.find((e) => !e.seatsAvailable || e.deletedAt)
+                            ?.category,
+                        )}
+                      />
+                    )}
+                  {!detail &&
+                    view === "Discover" &&
+                    bookings.some((b) => b.category) && (
+                      <Suggestions
+                        title="Based on your bookings"
+                        events={available.filter((e) =>
+                          bookings.some(
+                            (b) =>
+                              b.status === "confirmed" &&
+                              b.category === e.category &&
+                              b.eventId !== e.id,
+                          ),
+                        )}
+                      />
+                    )}
+                  {!detail &&
+                    view === "My wishlist" &&
+                    !saved.length &&
+                    !busy && (
+                      <Empty title="Your wishlist is empty">
+                        Save an event to see its current price and availability
+                        here.
+                      </Empty>
+                    )}
+                  {!detail &&
+                    view !== "My wishlist" &&
+                    !busy &&
+                    !error &&
+                    !events.length && (
+                      <Empty title="No upcoming events">
+                        {view === "Manage"
+                          ? "Create an event above to publish a listing."
+                          : "Try a different venue, date or search term."}
+                      </Empty>
+                    )}
                 </>
               )}
             </>

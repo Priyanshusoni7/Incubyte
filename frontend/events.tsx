@@ -106,13 +106,25 @@ export function Editor({
               event
                 ? key === "startsAt"
                   ? localTime(event.startsAt)
-                  : event[key]
+                  : (event[key] ?? undefined)
                 : undefined
             }
             required
           />
         ))}
       </div>
+      <Field
+        name="description"
+        label="Description"
+        maxLength={4000}
+        defaultValue={event?.description ?? ""}
+      />
+      <Field
+        name="highlights"
+        label="Event highlights"
+        maxLength={4000}
+        defaultValue={event?.highlights ?? ""}
+      />
       <div className="actions">
         <button className="primary">
           {event ? "Save changes" : "Create event"}
@@ -128,6 +140,10 @@ export function Editor({
 }
 export function EventCard({
   event: e,
+  saved,
+  toggle,
+  detail = false,
+  featured = false,
   admin,
   now,
   book,
@@ -135,6 +151,10 @@ export function EventCard({
   remove,
   add,
 }: {
+  saved: boolean;
+  toggle: () => void;
+  detail?: boolean;
+  featured?: boolean;
   event: EventItem;
   admin: boolean;
   now: number;
@@ -144,11 +164,12 @@ export function EventCard({
   add: (n: number) => void;
 }) {
   const [count, setCount] = useState("1"),
-    started = Date.parse(e.startsAt) <= now;
+    started = !!e.deletedAt || Date.parse(e.startsAt) <= now;
   const d = new Date(e.startsAt);
   return (
     <article className="event surface">
       <header
+        style={cover(e.category)}
         className={
           /music|concert|jazz/i.test(e.category) ? "poster" : "poster print"
         }
@@ -161,9 +182,44 @@ export function EventCard({
       </header>
       <div className="cardbody">
         <span className="status">
-          {started ? "Started" : e.seatsAvailable ? "Upcoming" : "Sold out"}
+          {started
+            ? "Unavailable"
+            : !e.seatsAvailable
+              ? "Sold out"
+              : e.seatsAvailable <= 5
+                ? "Limited availability"
+                : (e.recentSales ?? 0) >= 5
+                  ? "Selling fast"
+                  : featured
+                    ? "Featured"
+                    : "Upcoming"}
         </span>
         <h2>{e.name}</h2>
+        {!admin && (
+          <div className="cardlinks">
+            {!detail && (
+              <a href={"#event/" + encodeURIComponent(e.id)}>View details</a>
+            )}
+            <button
+              aria-pressed={saved}
+              disabled={!saved && started}
+              onClick={toggle}
+            >
+              {saved ? "Remove from wishlist" : "Save event"}
+            </button>
+          </div>
+        )}
+        {detail && (
+          <div className="story">
+            {e.description && <p>{e.description}</p>}
+            {e.highlights && (
+              <>
+                <h3>Highlights</h3>
+                <p>{e.highlights}</p>
+              </>
+            )}
+          </div>
+        )}
         <p>{when(e.startsAt)}</p>
         <p>{e.venue}</p>
         <div className="cost">
@@ -216,9 +272,11 @@ export function EventCard({
 }
 export function BookingCard({
   booking: b,
+  pass,
   now,
   cancel,
 }: {
+  pass: () => void;
   booking: Booking;
   now: number;
   cancel: () => void;
@@ -233,6 +291,7 @@ export function BookingCard({
         </p>
       </div>
       <div className="stub">
+        <button onClick={pass}>View digital ticket</button>{" "}
         <strong>{price(b.totalPrice)}</strong>
         <p>
           {b.tickets} {b.tickets === 1 ? "ticket" : "tickets"}
@@ -243,4 +302,17 @@ export function BookingCard({
       </div>
     </article>
   );
+}
+
+function cover(category: string) {
+  const file = (
+    {
+      workshop: "workshop",
+      culture: "culture",
+      comedy: "comedy",
+      film: "film",
+      music: "live-stage",
+    } as Record<string, string>
+  )[category.toLowerCase()];
+  return file ? { backgroundImage: "url(/" + file + ".jpg)" } : undefined;
 }
