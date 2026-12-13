@@ -134,3 +134,36 @@ it('marketplace: admin analytics separate retained revenue and cancelled tickets
     revenue: '0.20', confirmedBookings: 1, ticketsSold: 2, cancelledBookings: 1, seatsAvailable: 3, occupancy: 40
   });
 });
+
+const waitlist = cookie => request(app).get('/api/waitlist').set('Cookie', cookie);
+const membership = (method, id, cookie) => request(app)[method]('/api/waitlist/' + id)
+  .set('Cookie', cookie).set('Origin', origin).set('X-CSRF-Protection', '1').send({});
+
+it('waitlist: cancellation releases one opportunity in join order and duplicate joins preserve position', async () => {
+  const id = await fixture(1);
+  const purchased = await book(id, 1).expect(201);
+  await membership('put', id, guest).expect(204);
+  await membership('put', id, owner).expect(204);
+  await membership('put', id, guest).expect(204);
+  const ownEntry = async cookie => (await waitlist(cookie).expect(200)).body.entries.filter(e => e.eventId === id);
+  expect(await ownEntry(guest)).toMatchObject([{ position: 1, status: 'waiting' }]);
+  expect(await ownEntry(owner)).toMatchObject([{ position: 2, status: 'waiting' }]);
+  await cancel(purchased.body.id).expect(200);
+  expect(await ownEntry(guest)).toMatchObject([{ position: 1, status: 'available' }]);
+  await book(id, 1, owner).expect(409);
+  await book(id, 1, guest).expect(201);
+  expect(await ownEntry(guest)).toEqual([]);
+  expect(await ownEntry(owner)).toMatchObject([{ position: 1, status: 'waiting' }]);
+});
+
+it('waitlist: added seats reach the next customer when the first leaves', async () => {
+  const id = await fixture(0);
+  await membership('put', id, guest).expect(204);
+  await membership('put', id, owner).expect(204);
+  await db.execute("UPDATE users SET role='ADMIN' WHERE id=?", [users[0]]);
+  await post('/api/events/'+id+'/add-seats',{seats:1},owner).expect(200);
+  await book(id, 1, owner).expect(409);
+  await membership('delete', id, guest).expect(204);
+  await book(id, 1, owner).expect(201);
+  expect(await remaining(id)).toBe(0);
+});

@@ -1,0 +1,8 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/bookings.test.mjs tests/unit/ticket-experience.test.mjs -t waitlist:
+Exit: 1
+Γ¥» tests/db/bookings.test.mjs (8 tests | 2 failed | 6 skipped) 574ms
+Γ¥» tests/unit/ticket-experience.test.mjs (5 tests | 1 failed | 4 skipped) 273ms
+Error: expected 204 "No Content", got 404 "Not Found"
+Error: expected 204 "No Content", got 404 "Not Found"
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/^my waitlist$/i`
+Tests  3 failed | 10 skipped (13)

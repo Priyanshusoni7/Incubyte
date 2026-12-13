@@ -69,3 +69,9 @@ it('product journey: a successful booking opens a confirmation and printable pas
   expect(await screen.findByText(booking.id)).toBeDefined();
   expect(screen.getByRole('button',{name:/print ticket/i})).toBeDefined();
 });
+
+it('waitlist: provides a dedicated customer destination separate from saved events', async () => {
+  fireEvent.click(screen.getByRole('button', {name: /^my waitlist$/i}));
+  expect(await screen.findByRole('heading', {name: /^my waitlist$/i})).toBeDefined();
+  expect(await screen.findByText(/not on any waitlists|no waitlisted events/i)).toBeDefined();
+});
