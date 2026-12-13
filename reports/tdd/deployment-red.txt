@@ -1,0 +1,6 @@
+Command: node node_modules/vitest/vitest.mjs run tests/unit/deployment-startup.test.mjs
+Exit: 1
+AssertionError: expected 'accepted requests' to be 1 // Object.is equality
+Test Files  1 failed (1)
+Tests  1 failed (1)
+Duration  640ms (transform 17ms, setup 0ms, import 31ms, tests 429ms, environment 0ms)
