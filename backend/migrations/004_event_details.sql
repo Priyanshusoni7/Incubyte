@@ -1,0 +1,1 @@
+ALTER TABLE events ADD COLUMN description TEXT NULL, ADD COLUMN highlights TEXT NULL

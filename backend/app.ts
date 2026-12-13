@@ -5,11 +5,13 @@ import { events } from './events/routes.js';
 import { bookings } from './bookings.js';
 import { handleError, protectMutations } from './http.js';
 
+import { marketplace } from './marketplace.js';
+
 export const app = express();
 app.use('/api', protectMutations, express.json({ limit: '16kb' }));
 app.use('/api/auth', auth);
 app.use('/api/events', events);
-app.use('/api', bookings);
+app.use('/api', bookings, marketplace);
 app.use(express.static(resolve('dist/web')));
 app.get('/health', (_request, response) => {
   response.json({ status: 'ok' });

@@ -35,11 +35,12 @@ function timestamp(input: unknown) {
 }
 
 export function metadata(body: unknown, creating: boolean) {
-  const allowed = ['code', 'name', 'venue', 'category', 'startsAt', 'ticketPrice'];
+  const allowed = ['code', 'name', 'venue', 'category', 'startsAt', 'ticketPrice','description','highlights'];
   const data = fields(body, creating ? [...allowed, 'seatsAvailable'] : allowed);
   const code = text(data.code, 'code', 64).toUpperCase();
   if (code.length > 64) invalid('code');
-  return { code, name: text(data.name, 'name', 200), venue: text(data.venue, 'venue', 200),
+  function optional(key: string) { const value=data[key]; if(value === undefined)return null; if(typeof value !== 'string' || value.length>4000)invalid(key);return value.trim(); }
+  return { description:optional('description'), highlights:optional('highlights'), code, name: text(data.name, 'name', 200), venue: text(data.venue, 'venue', 200),
     category: text(data.category, 'category', 80), startsAt: timestamp(data.startsAt), ticketPrice: price(data.ticketPrice) };
 }
 

@@ -1,0 +1,4 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/bookings.test.mjs -t marketplace:
+Exit: 0
+Tests 3 passed, 3 unrelated skipped.
+Backend TypeScript check passed.

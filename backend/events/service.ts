@@ -4,7 +4,7 @@ import { database, transaction } from '../database.js';
 import { HttpError } from '../http.js';
 import { metadata, searchFilter } from './validation.js';
 
-const columns = 'id,code,name,venue,category,starts_at AS startsAt,ticket_price AS ticketPrice,seats_available AS seatsAvailable';
+export const columns = 'description,highlights,id,code,name,venue,category,starts_at AS startsAt,ticket_price AS ticketPrice,seats_available AS seatsAvailable';
 type Metadata = ReturnType<typeof metadata>;
 
 async function eventRow(connection: PoolConnection, id: string, lock = false) {
@@ -22,13 +22,13 @@ export async function upcoming(query: unknown) {
 }
 
 export async function saveEvent(data: Metadata, options: { seats: number } | { id: string }) {
-  const values = [data.code, data.name, data.venue, data.category, data.startsAt, data.ticketPrice];
+  const values = [data.code, data.name, data.venue, data.category, data.startsAt, data.ticketPrice, data.description, data.highlights];
   try {
     return await transaction(async connection => {
       let id: string;
       if ('seats' in options) {
         id = randomUUID();
-        await connection.execute('INSERT INTO events (id,code,name,venue,category,starts_at,ticket_price,seats_available) VALUES (?,?,?,?,?,?,?,?)',
+        await connection.execute('INSERT INTO events (id,code,name,venue,category,starts_at,ticket_price,description,highlights,seats_available) VALUES (?,?,?,?,?,?,?,?,?,?)',
           [id, ...values, options.seats]);
       } else {
         id = options.id;
@@ -37,7 +37,7 @@ export async function saveEvent(data: Metadata, options: { seats: number } | { i
           const [confirmed] = await connection.execute<RowDataPacket[]>("SELECT id FROM bookings WHERE event_id=? AND status='confirmed' LIMIT 1", [id]);
           if (confirmed.length) throw new HttpError(409, 'START_LOCKED', 'Confirmed bookings prevent changing the start time.');
         }
-        await connection.execute('UPDATE events SET code=?,name=?,venue=?,category=?,starts_at=?,ticket_price=? WHERE id=?', [...values, id]);
+        await connection.execute('UPDATE events SET code=?,name=?,venue=?,category=?,starts_at=?,ticket_price=?,description=COALESCE(?,description),highlights=COALESCE(?,highlights) WHERE id=?', [...values, id]);
       }
       return eventRow(connection, id);
     });

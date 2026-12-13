@@ -124,3 +124,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - Frontend redesign RED: booking and cancellation both issued a mutation without presenting a confirmation dialog. Two focused DOM tests failed on the missing dialog; see reports/tdd/UI-redesign-red.txt.
 - UI-redesign GREEN: responsive auth, discovery, bookings and admin screens; review dialogs and accessible error feedback. Focused checks passed. See reports/tdd/UI-redesign-green.txt.
 - Marketplace RED: event details, private wishlist and admin analytics endpoints return 404. See reports/tdd/marketplace-red.txt.
+- Marketplace GREEN: authenticated event details, user-specific saved events, admin-only analytics and five sample events. Three targeted MySQL tests passed; see reports/tdd/marketplace-green.txt.
