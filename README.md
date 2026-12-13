@@ -2,6 +2,12 @@
 
 Box Office is an event-ticket marketplace for customers and event organizers. Customers discover events, book available seats and manage their tickets. Organizers publish events and see how sales, cancellations and remaining inventory affect each listing.
 
+## Live Deployment
+
+**[Explore Box Office](https://carefree-courage-production-2d20a8c4.up.railway.app)**
+
+The application is deployed on Railway with a persistent MySQL database. The frontend and backend are served through a single application service.
+
 ## What you can do
 
 | Area | Capabilities |
@@ -54,6 +60,7 @@ React, TypeScript and Tailwind run in the browser. One Node.js/Express applicati
    | `JWT_ISSUER`, `JWT_AUDIENCE` | `incubyte-ticket-booking`, `incubyte-ticket-booking-web`. |
 
 3. Start with an empty application database. Startup applies the numbered SQL migrations before serving requests. Migration 006 inserts five sample events. Restarts skip recorded migrations. Existing manually initialized local databases retain their manual workflow. Production refuses to modify a populated database without migration history.
+
 4. From the repository root, initialize the dedicated test schema, build the frontend and backend, then start Express.
 
    ```powershell
@@ -65,7 +72,8 @@ React, TypeScript and Tailwind run in the browser. One Node.js/Express applicati
 5. Open [Box Office locally](http://127.0.0.1:3000). Register through **Create an account**. To access **Manage**, register your own account first, then run the following in the **application schema** with your registered email. Verify one row changed and refresh the page.
 
    ```sql
-   UPDATE users SET role = 'ADMIN' WHERE email = 'your-registered-email@example.com';
+   UPDATE users SET role = 'ADMIN'
+   WHERE email = 'your-registered-email@example.com';
    ```
 
 ## Testing
@@ -76,7 +84,9 @@ npm run test:db
 npm run audit:commits
 ```
 
-The first command typechecks, lints, builds and runs the database-independent suite. The second runs real MySQL integration tests. The third validates attribution and TDD evidence in Git history. [Comprehensive test report](TEST_REPORT.md) · [Requirement and API mapping](REQUIREMENTS.md)
+The first command typechecks, lints, builds and runs the database-independent suite. The second runs real MySQL integration tests. The third validates attribution and TDD evidence in Git history.
+
+[Comprehensive test report](TEST_REPORT.md) · [Requirement and API mapping](REQUIREMENTS.md)
 
 ## Development approach
 
@@ -88,10 +98,45 @@ I used ChatGPT for requirement analysis, ideation, product strategy and prompt e
 
 Separating planning from implementation gave Codex a defined scope and reduced ambiguity and unnecessary development. Human verification mattered: the auth tests supplied a signing secret and used an initialized test schema, while my first local registration attempt used an empty application schema. Reviewing that failure exposed a setup gap that passing tests alone could not catch. The setup instructions now distinguish the two databases and require an explicit browser origin and signing secret.
 
+### AI Conversation Records
+
+The conversation records used throughout the development of Box Office are available below:
+
+- [ChatGPT Conversation — Planning, Strategy and Prompt Engineering](prompts/ChatGPT_Conversation.txt)
+- [Codex Conversation — Implementation, Testing and Development](prompts/Codex_Conversation.txt)
+
 ## Screenshots
 
-![Event discovery](reports/screenshots/discovery.png)
+### Event Discovery
 
-[Sign in](reports/screenshots/sign-in.png) · [Admin controls](reports/screenshots/admin.png) · [My bookings](reports/screenshots/bookings.png) · [Mobile discovery](reports/screenshots/mobile.png)
+![Event Discovery](reports/screenshots/Dashboard_1.png)
 
-These images show the earlier booking interface.
+![Explore Events](reports/screenshots/Dashboard_2.png)
+
+### Event Details
+
+![Event Details](reports/screenshots/Event.png)
+
+### Ticket Booking
+
+![Ticket Booking](reports/screenshots/Booking.png)
+
+### My Bookings
+
+![My Bookings](reports/screenshots/My_bookings.png)
+
+### Wishlist
+
+![Wishlist](reports/screenshots/Wishlist.png)
+
+### Smart Waitlist
+
+![Waiting List](reports/screenshots/waiting_list.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](reports/screenshots/Admin_2.png)
+
+### Sign In
+
+![Sign In](reports/screenshots/sign_in.png)

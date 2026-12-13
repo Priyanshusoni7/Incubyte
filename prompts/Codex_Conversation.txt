@@ -1,0 +1,497 @@
+﻿Throughout the development of Box Office, I used two AI conversations with different purposes. ChatGPT was used for planning, discussing ideas, designing the project architecture, and preparing clear and well-structured prompts for Codex. Codex was used to write code, implement features, fix issues, and test the application according to our plans. Since my ChatGPT usage did not incur additional costs, while Codex consumes limited tokens, I chose to complete most of the planning and discussions in ChatGPT before passing the instructions to Codex. This approach helped me save tokens, reduce unnecessary code changes, and make the overall development process more efficient while maintaining control over the project.
+
+
+
+1) Act as a senior software architect and software craftsperson with 20+ years of experience in TDD, clean architecture, and AI-assisted software engineering.
+We are building the attached Incubyte Event Ticket Booking System assessment. The Git repository is already initialized, but no application code has been written.
+Current phase: Planning only. Do not implement any code yet.
+1. Thoroughly analyze the assessment PDF and extract every functional requirement, business rule, technical constraint, development guideline, and submission requirement.
+2. Identify ambiguities, edge cases, security concerns, and concurrency risks.
+3. Recommend a suitable technology stack and simple, maintainable architecture, explaining important trade-offs.
+4. Plan the database schema, API contracts, testing strategy, and ordered development milestones.
+5. Propose the contents of AGENTS.md, REQUIREMENTS.md, ARCHITECTURE.md, TEST_PLAN.md, TASKS.md, and any necessary custom skills.
+6. Evaluate the use of Codex and Superpowers for this project.
+Non-negotiable rules:
+• Genuine test-first Red-Green-Refactor development.
+• Frequent, descriptive Git commits with mandatory AI co-authorship.
+• Preserve complete AI conversation history.
+• No copied project code, unnecessary complexity, or undocumented assumptions.
+• Verify functionality through actual test execution.
+• Treat the assessment PDF as the source of truth.
+Discuss important decisions with me before finalizing the plan. Wait for my explicit approval before creating files or implementing functionality.
+Keep responses concise, structured, and practical.
+Before finalizing AGENTS.md, cross-check every assessment requirement against the original PDF and create a requirement-to-test-and-deliverable traceability checklist. Ensure Superpowers workflows cannot override assessment-specific rules, especially genuine Red-Green-Refactor commits, AI co-authorship, preservation of complete AI conversations, and Git history integrity. Do not squash or rewrite TDD history. Identify any uncovered requirements before requesting my approval.
+Mandatory Git and Incremental Development Workflow
+• Do not implement the entire project or multiple major features in one go.
+• Divide implementation into small, independently verifiable tasks.
+• For each meaningful functionality, follow genuine Red-Green-Refactor development:
+o RED: Write tests, execute them, verify the expected failure, and commit.
+o GREEN: Implement minimum functionality, execute tests, verify success, and commit.
+o REFACTOR: Improve code quality where necessary, rerun tests, and commit separately.
+• Commit incrementally throughout development, not retrospectively after completing a feature.
+• Include the mandatory AI co-author trailer in every AI-assisted commit, exactly as required by the assessment PDF.
+• Use descriptive commit messages that reflect the actual changes.
+• Never squash, fabricate, backdate, or rewrite development history.
+• Update TASKS.md as milestones are completed.
+• Pause for my approval after each major milestone.
+• Make these rules permanent in AGENTS.md.
+Do not begin implementation during the planning phase.
+[@Superpowers](plugin://superpowers@openai-curated-remote)
+
+1) I approve the proposed direction with the following decisions and additions:
+Technology and architecture
+Backend: TypeScript + Express.
+Frontend: React + TypeScript + Tailwind.
+Database: MySQL instead of PostgreSQL. Adapt the database schema, migrations, transaction management, row locking, and concurrency testing accordingly.
+Approve the proposed business-rule defaults, except login persistence. Recommend a secure JWT-based approach that preserves login across page refreshes.
+Do not introduce Docker or Docker Compose at this stage.
+Keep the architecture simple and maintainable. Avoid unnecessary dependencies, abstractions, and overengineering.
+Development and quality requirements
+Include automated Git commit-policy validation.
+Create a lightweight assessment-audit skill for requirement traceability, TDD evidence, AI co-authorship, transcript preservation, and submission compliance.
+Include a frontend design approval milestone before UI implementation.
+Ensure meaningful test coverage of business rules, edge cases, security, database transactions, and concurrent requests.
+Preserve genuine, incremental RED-GREEN-REFACTOR commits without squashing or rewriting history.
+Do not implement multiple major features in one go. Commit each meaningful development increment.
+Planning and compliance
+Finalize the architecture, requirements, test strategy, implementation milestones, and AGENTS.md contents.
+Ensure AGENTS.md permanently enforces every mandatory assessment rule and our previously agreed development instructions.
+Cross-check every requirement against the original assessment PDF and map it to implementation, tests, and deliverables.
+Verify how complete Codex session histories can be preserved before development begins.
+Ensure Superpowers workflows respect all assessment-specific instructions.
+Present the finalized plan and proposed AGENTS.md contents for my review.
+Do not create files or start application implementation until I explicitly approve. Keep the response concise and structured.
+
+2) I approve the finalized architecture, development plan, and proposed AGENTS.md.
+Add the following permanent instructions to AGENTS.md:
+At the beginning of every new session, read AGENTS.md, relevant planning documents, TASKS.md, and the current Git status.
+Push genuine incremental commits to GitHub after each completed GREEN or REFACTOR cycle, preserving all preceding RED commits.
+After every milestone, provide a concise report covering completed work, test results, commits, remaining issues, and important technical decisions.
+Keep assessment-audit and commit-validation tooling lightweight.
+Resolved blockers:
+I will personally manage complete AI conversation preservation. Do not block development on transcript export verification.
+I will provide MySQL configuration later. Prepare .env.example with appropriate placeholders and ensure .env is excluded from Git. Do not hardcode credentials.
+Continue development wherever database connectivity is not required. Clearly mark database-dependent tests as pending until connectivity is available. Never report unexecuted tests as passed.
+Execution authorization:
+Complete M0 by creating the approved planning documents, AGENTS.md, and assessment-audit skill.
+Make appropriate incremental commits with mandatory AI co-authorship.
+Immediately proceed to M1 without waiting for additional approval.
+Follow the approved TDD workflow, Superpowers skills, and assessment requirements throughout.
+Stop at the M1 approval gate and provide a concise progress report, including any pending database-dependent verification.
+Begin execution now. Do not repeat the planning discussion or introduce unnecessary complexity.
+
+3) I verified Git operations independently using my local VS Code PowerShell terminal.
+Both git status and git add AGENTS.md executed successfully. Therefore, local Git and Windows filesystem permissions are working correctly.
+The restriction appears to be specific to your execution sandbox.
+I explicitly authorize Git staging, committing, and pushing to the configured GitHub repository.
+Request elevated execution permissions for the required Git operations, if supported.
+If escalation is unavailable, identify the exact sandbox restriction and provide actionable instructions for enabling Git write access in this desktop application.
+Do not reinitialize the repository, recreate files, or bypass the mandatory TDD commit workflow.
+Once resolved, resume M0 and proceed through M1 as previously authorized.
+
+4) I prefer to continue development using the current ChatGPT desktop application. Do not suggest switching to the VS Code extension or another execution environment.
+The existing architecture, development plan, technology stack and assessment requirements remain approved.
+1. Human-assisted Git and restricted operations
+Update AGENTS.md and TASKS.md to permanently reflect the following workflow:
+You remain responsible for development, testing, debugging, code reviews, documentation and assessment compliance.
+I will execute Git operations that your sandbox prohibits, including staging, committing, pushing and Git hook configuration.
+Whenever my intervention is required, display "USER ACTION REQUIRED", explain the reason briefly, and provide a single ready-to-paste PowerShell command block.
+Stage only files relevant to the current increment. Never stage credentials or unrelated changes.
+Include descriptive commit messages, mandatory AI co-authorship and the assessment-required two empty lines before the co-author trailer.
+Use appropriate PowerShell-compatible commands and preserve the exact commit-message formatting.
+Verify command success before proceeding to dependent commands.
+Stop and wait for my terminal output whenever a mandatory commit or other prerequisite operation is required.
+Independently verify the resulting Git history using your available read-only access.
+Never assume a commit, push, installation or test succeeded without evidence.
+Do not repeatedly request elevated permissions when the sandbox explicitly prohibits escalation.
+If other legitimate operations are restricted, provide the necessary commands for me to execute locally. Do not attempt to bypass sandbox restrictions.
+Manual command confirmation is not a new milestone approval requirement.
+2. MySQL configuration
+Use the following local development configuration:
+Database engine: MySQL
+Host: localhost
+Port: 3306
+Username: root
+Password: 123456
+Application database: incubyte1
+Dedicated test database: incubyte1_test
+The username, host and port are assumed defaults. Verify them through actual connectivity checks.
+Configure the existing local .env file using the variable names defined in .env.example.
+Keep actual credentials exclusively in the ignored local .env file.
+Never include credentials in tracked files, commits, logs, test reports or documentation.
+Keep .env.example limited to placeholders.
+Verify that .env is excluded from Git.
+Verify the actual MySQL version, connectivity and required database permissions.
+Create the dedicated test database if it does not exist and permissions allow it.
+Never execute destructive tests against incubyte1.
+Never drop or overwrite existing application databases or unrelated data.
+If database operations are restricted by the sandbox, provide safe commands for me to execute locally.
+Record actual verification results without exposing credentials.
+3. Environment readiness verification
+Before proceeding with application implementation, perform a lightweight environment readiness check covering:
+Project filesystem read/write access.
+Git read access and the agreed human-assisted write workflow.
+Node.js and npm compatibility.
+npm registry access and dependency installation capability.
+Ability to execute Node.js scripts and automated tests.
+MySQL connectivity and isolated test database access.
+Ability to start and access local HTTP servers when needed.
+Availability of required Superpowers skills.
+Any other execution restrictions that could materially block the approved development plan.
+Verify capabilities at the appropriate milestone. Do not install unnecessary dependencies or introduce new tooling merely for verification.
+Classify findings as VERIFIED, PENDING or BLOCKED based on actual evidence.
+For any genuine blocker, provide the smallest practical solution or exact PowerShell commands required from me.
+Continue independent work wherever possible without violating TDD or assessment requirements.
+4. Mandatory TDD workflow
+RED: Write the test, execute it, verify the intended failure, record evidence and provide the RED commit commands.
+Wait until I execute the commands and you verify the RED commit before writing the implementation.
+GREEN: Implement the minimum functionality, execute the targeted tests and available regression suite, record results and provide GREEN commit and push commands.
+REFACTOR: Perform only justified refactoring, rerun tests and provide separate commit and push commands.
+Never combine RED and GREEN into a single commit.
+Never fabricate evidence, rewrite history, weaken tests or bypass commit validation.
+My execution of Git commands does not remove mandatory AI co-authorship.
+Never report unexecuted tests as passed.
+5. Immediate execution authorization
+Read the existing AGENTS.md, TASKS.md and relevant planning documents.
+Update AGENTS.md and TASKS.md with the revised human-assisted workflow and database configuration status, without including actual credentials.
+Configure the ignored local .env file.
+Perform the lightweight environment readiness checks.
+Review the existing M0 documents without recreating them.
+Provide the exact PowerShell commands for the initial M0 documentation commit and GitHub push.
+Wait for my terminal output and verify the results.
+Proceed directly to M1 as previously authorized.
+Complete the approved M1 tasks using genuine incremental TDD.
+Stop at the M1 milestone approval gate and provide the required progress report.
+AI conversation preservation remains my responsibility. Do not block development on transcript export verification.
+Keep assessment-audit and commit-validation tooling lightweight.
+Do not repeat the planning phase, change the architecture, reinitialize Git, introduce Docker or unnecessarily expand the project scope.
+Begin execution now.
+
+
+5) Retry readiness.
+I have updated both Codex and Work configuration settings:
+• Approval policy: On request.
+• Sandbox/file access: Workspace write.
+• Network access: Enabled.
+I have also restarted the desktop application.
+Recheck desktop runtime availability, filesystem read/write access, Git write permissions, npm connectivity, MySQL connectivity and test execution capabilities.
+If Git operations are now permitted, resume the original automated Git workflow and request approval when necessary. Otherwise, retain our agreed human-assisted Git workflow.
+Use the previously supplied MySQL configuration without exposing credentials.
+Resume M0 and proceed through M1 as previously authorized. Follow AGENTS.md, strict TDD, incremental commits, AI co-authorship and Superpowers workflows.
+Do not repeat planning or recreate existing files. Report actual verification results and any remaining blockers.
+
+6) Now that approved shell execution is working, simplify our development workflow as follows.
+1. Automated Git workflow
+Verify whether you can stage, commit and push changes using the updated execution permissions.
+If successful, restore the original fully agent-managed Git workflow.
+Update AGENTS.md and TASKS.md accordingly.
+Handle all Git operations independently, requesting permission through the application when necessary.
+Preserve genuine incremental RED-GREEN-REFACTOR commits, mandatory AI co-authorship and regular GitHub pushes.
+Only request my manual intervention if a required operation remains genuinely blocked.
+Retain human-assisted Git operations solely as a fallback.
+2. Environment configuration
+Create the local .env file using the existing .env.example template.
+Keep the configuration values blank for me to fill in manually.
+Ensure .env is ignored by Git and never committed.
+Do not overwrite an existing .env file.
+Once created, tell me which values I need to enter. Do not provide lengthy PowerShell scripts for simple file configuration.
+After I confirm that the values have been entered, verify actual database connectivity and permissions.
+3. MySQL compatibility
+The installed MySQL version is 8.0.40.
+Ensure the application, migrations and database tests are compatible with this version.
+Update relevant planning documents accordingly. Do not require a database upgrade unless genuinely necessary.
+4. Continue development
+Complete the remaining environment readiness checks.
+Continue database-independent work while awaiting .env configuration.
+Resume M0 and proceed through M1 as previously authorized.
+Follow AGENTS.md, Superpowers, strict TDD and all assessment requirements.
+Keep my manual involvement and unnecessary tooling to a minimum.
+Do not repeat planning or introduce unnecessary complexity.
+Begin execution now.
+
+7) The current co-author email AI@users.noreply.github.com incorrectly links our commits to an unrelated GitHub user (@ai).
+For all future AI-assisted commits, use the following OpenAI Codex attribution:
+Co-authored-by: Codex <codex@openai.com>
+Update AGENTS.md, the commit-policy validator, and corresponding tests accordingly.
+Ensure existing commits using the previous attribution remain valid during history validation.
+Do not modify, amend, rebase, or rewrite any existing commits.
+Preserve the mandatory two blank lines before the co-author trailer and our existing TDD workflow.
+Verify that the next commit correctly links to the Codex GitHub profile (https://github.com/codex).
+Continue the previously authorized development tasks.
+Keep all other project instructions unchanged.
+
+8) Approved. Allow a one-time exception to the old co-author email validation for this RED commit only.
+
+Keep all other validation checks enforced. Complete the RED-GREEN-REFACTOR cycle, update the validator to accept the new Codex attribution for future commits, and preserve compatibility with existing historical commits.
+
+Run the complete test suite and history audit, commit and push the changes, and verify that GitHub correctly attributes the new commits to @codex.
+
+Do not permanently disable any Git hooks or rewrite existing history. Preserve unrelated uncommitted changes.
+
+Stop after completing and verifying the attribution change. Do not begin M2 until I approve it.
+
+9) IMPORTANT: Our assessment submission deadline is tomorrow at 6 PM. We need to accelerate actual application development immediately.
+M0 and M1 are complete, and we already have 16 commits. We have spent sufficient time on planning, infrastructure and workflow configuration.
+Revise our execution strategy as follows:
+1. Commit strategy and TDD
+Target approximately 12–15 additional commits to complete the assessment. Extend to around 20 only if the workload genuinely requires it.
+Avoid excessively granular commits for small changes or individual test cases.
+Group related failing tests into meaningful feature-level RED commits, followed by corresponding GREEN implementation commits.
+Perform separate REFACTOR commits only when meaningful and necessary.
+Preserve genuine test-first development and visible RED-GREEN-REFACTOR history as required by the assessment.
+Treat the commit count as a target, not a hard restriction. If an additional commit is genuinely important or mandatory, you have full freedom to request it.
+2. Implementation and autonomy
+Complete the ongoing co-author correction quickly and begin actual application development immediately.
+I explicitly authorize all remaining implementation milestones without intermediate approval gates.
+Complete substantial, logically related work in one go before requesting manual Git operations.
+Proceed with frontend design and implementation without separate design approval.
+Prioritize mandatory functionality: authentication, event management, search, ticket booking, cancellation and frontend integration.
+Avoid unnecessary infrastructure changes, additional tooling, excessive documentation and overengineering.
+Do not compromise security, database correctness, test quality or mandatory assessment requirements.
+3. Minimize manual intervention and token consumption
+Continue autonomously wherever possible.
+Request my intervention only when genuinely necessary, including restricted Git operations or critical blockers.
+Provide concise, verified PowerShell commands for manual commits.
+Check generated files for whitespace and other validation issues before providing commit commands.
+Keep progress reports concise and avoid repeated planning or lengthy explanations.
+4. Final deliverables
+Complete all mandatory assessment requirements, testing, README, screenshots and submission verification.
+Preserve existing Git history and the updated Codex co-author attribution.
+AI conversation preservation remains my responsibility.
+Update AGENTS.md and TASKS.md as necessary to reflect this revised strategy without creating unnecessary standalone documentation commits.
+Use your engineering judgment to determine meaningful implementation and commit boundaries. The objective is a complete, working, tested and submission-ready application within the available time.
+Do not return another detailed plan or wait for further approval. Finish the current attribution correction and start implementing the application.
+
+10) We need to optimize development time and Codex token consumption. Approximately 40% of my five-hour usage limit has already been consumed.
+Apply the following instructions immediately:
+Fix the current db-preflight test execution failure directly. Avoid extensive debugging reports or unnecessary architectural changes.
+Continue genuine feature-level TDD, but run only relevant feature tests during RED and GREEN development.
+Do not repeatedly run the entire test suite, build, lint, typecheck and history audit unless required by existing commit validation or necessary to verify affected functionality.
+Keep TDD evidence minimal but sufficient to demonstrate genuine RED and GREEN results.
+Prioritize mandatory assessment requirements and critical business scenarios over exhaustive testing of minor behaviors.
+Avoid unnecessary refactoring, documentation updates, tooling improvements and additional planning.
+Group substantial related work into meaningful commits.
+Do not expand the existing custom commit-validation infrastructure.
+Keep responses extremely concise. Report only completed functionality, test results, blockers and required manual commands.
+Continue autonomously without requesting unnecessary approvals.
+Prioritize completing the working frontend and remaining mandatory functionality.
+Perform comprehensive testing, integration verification, history audit and submission compliance checks at the final stage.
+Do not skip mandatory assessment requirements, bypass existing validation, or weaken security and database correctness.
+Apply these instructions directly without creating a separate planning or documentation commit. Fix the current blocker and continue implementation.
+
+11) Going forward, treat the successful terminal outputs I provide as sufficient evidence of completed commands, commits, pushes and test results.
+Do not independently reverify successful operations when I have already provided their terminal output.
+Do not repeat previously passed tests unless relevant code has changed or there is a genuine reason to suspect a regression.
+Avoid redundant Git status checks, remote verification, history audits and repeated file inspections.
+Perform verification only when necessary for new functionality, unresolved errors or mandatory assessment requirements.
+Keep tool calls, reasoning and responses minimal.
+My remaining time and token allowance are limited. Focus on completing outstanding functionality, browser testing, screenshots and mandatory submission deliverables.
+Apply these instructions immediately without modifying planning documents or creating additional commits for this instruction.
+
+12) I will personally handle the AI conversation exports, share links, and their inclusion in the prompts/ directory before submission. Leave that responsibility entirely to me.
+For now, focus on completing all remaining application functionality and mandatory assessment deliverables, excluding AI conversation exports.
+If everything else is already complete, provide a concise final completion report covering:
+Implemented functionality.
+Any pending requirements or known issues.
+Commands to run the application locally.
+Any remaining manual actions required from me.
+Do not repeat previously completed verification or perform unnecessary checks. Do not submit the assessment on my behalf.
+
+13) Please do the following:
+Review the existing frontend and backend source code for correctness, integration issues and configuration problems.
+Trace the complete request flow from frontend API calls through backend middleware, authentication, controllers, services and database operations.
+Identify the root cause of the origin and CSRF error, including request headers, cookies and origin validation.
+Review the authentication flow and determine how JWT generation and validation currently work despite the blank environment variables.
+Configure my actual local .env with appropriate values and a securely generated JWT secret. Preserve my existing MySQL configuration.
+Ensure authentication does not rely on insecure fallback secrets or temporary test configuration.
+Fix any genuine issues identified during the code review without weakening security or introducing unnecessary complexity.
+Ensure .env and credentials are never committed or exposed.
+Do not start the application, launch a browser, or perform manual end-to-end user testing. I will handle that myself.
+Focus on source-code inspection and necessary corrections. Avoid redundant verification, unnecessary refactoring, extensive reports and excessive token consumption. Preserve the existing TDD requirements for any source-code fixes.
+Provide a brief summary of the identified issues, corrections made and any instructions I need to follow to run the application locally. Then stop.
+
+14) We are now moving into the final product differentiation phase of Box Office.
+Act as a senior software engineer, product architect and UI/UX designer with extensive experience building commercial event-booking platforms.
+Our objective is to go beyond the mandatory assessment requirements and deliver a professional, feature-rich MVP that demonstrates technical excellence, business understanding, customer-centric thinking and product innovation.
+The following six feature groups are approved for implementation.
+1. Digital Ticket and Booking Pass
+Generate professional digital tickets for confirmed bookings.
+Include a unique booking reference, event name, venue, date, time, ticket quantity and total amount.
+Generate a functional QR code containing the booking reference.
+Provide a downloadable or printable ticket.
+Clearly distinguish confirmed and cancelled tickets.
+Design the digital ticket to resemble a premium commercial event pass.
+2. Admin Business Analytics
+Transform the existing admin panel into a professional event management and business analytics dashboard.
+Include:
+Total booking revenue.
+Total confirmed bookings.
+Total tickets sold.
+Remaining ticket inventory.
+Event-wise occupancy rates.
+Booking and cancellation statistics.
+Best-performing events.
+Revenue and booking trends where supported by existing data.
+Professional charts, statistics cards and event performance insights.
+All analytics must be derived from actual database records. Ensure cancelled bookings are correctly accounted for. Do not use fabricated statistics or hardcoded analytics.
+Preserve all existing administrative event management functionality.
+3. Intelligent Event Discovery
+Transform event discovery into an engaging commercial event marketplace.
+Include:
+Featured events.
+Category-based browsing.
+Upcoming events.
+Selling-fast, limited-availability and sold-out indicators derived from actual inventory.
+Relevant event recommendations based on booking history or category preferences, where practical.
+Alternative recommendations for sold-out events.
+Professional, category-appropriate event imagery.
+A realistic sample event catalog with diverse categories, venues, prices, future dates and seat availability.
+Preserve all existing search and filtering functionality.
+Keep recommendations lightweight and meaningful. Do not introduce external AI services or unnecessary machine learning infrastructure.
+4. Complete Post-Booking Experience
+After a successful booking, provide a dedicated and visually engaging confirmation experience rather than simply displaying a success notification.
+Include:
+Professional booking success confirmation.
+Complete booking summary.
+Unique booking reference.
+View digital ticket.
+Download or print ticket.
+Navigate to My Bookings.
+Explore more events.
+Relevant event recommendations, where appropriate.
+Ensure the experience is integrated naturally with the digital ticket functionality.
+Do not implement calendar integration.
+5. Smart Event Wishlist
+Allow customers to save interesting events for future consideration.
+Include:
+Save and remove events using a heart or bookmark control on event cards and event detail pages.
+A dedicated My Wishlist section accessible through navigation.
+Persistent, user-specific wishlist storage.
+Current ticket prices and availability for saved events.
+Clear selling-fast, sold-out and unavailable indicators.
+Direct navigation from saved events to event details and booking.
+Appropriate empty states and feedback.
+Related event suggestions when a saved event becomes unavailable, where practical.
+Prevent duplicate wishlist entries and ensure users can only access and modify their own wishlist.
+6. Dedicated Event Details Page
+Create a premium event details page that provides customers with sufficient information before booking.
+Include:
+Professional event cover imagery.
+Event name, category and description.
+Date, time and venue information.
+Event highlights and relevant additional information.
+Ticket price and current availability.
+Ticket quantity selection and booking controls.
+Wishlist functionality.
+Related or similar events.
+A clear and prominent booking call to action.
+Where additional event metadata is necessary, extend the existing event model and admin forms appropriately. Do not display fabricated event information or non-functional controls.
+Ensure event cards provide intuitive navigation to the dedicated event details page while preserving the existing booking functionality.
+UI/UX and Product Design Expectations
+Maintain a premium, modern and consistent visual identity throughout the application.
+Take inspiration from commercial platforms such as BookMyShow, Eventbrite and Airbnb without directly copying their designs.
+Ensure full responsiveness across desktop, tablet and mobile.
+Maintain consistent typography, spacing, colors, icons, buttons and reusable components.
+Provide professional loading states, empty states, error handling and success feedback.
+Avoid generic AI-generated interfaces, excessive gradients, unnecessary animations and visual clutter.
+Ensure the customer journey feels connected from discovery to event details, wishlist, booking confirmation and digital tickets.
+Make the admin experience feel like a genuine business management platform.
+Give particular attention to visual quality because the application screenshots and README will be important parts of the assessment submission.
+Engineering and Assessment Requirements
+Review the existing codebase before implementing changes.
+Preserve all mandatory assessment functionality and existing working behaviour.
+Maintain authentication, authorization, CSRF protection, database consistency and booking business rules.
+Follow clean architecture, SOLID principles and reusable component design where appropriate.
+Introduce only necessary API endpoints and database changes.
+Ensure all additional functionality is genuinely working and integrated with the existing application.
+Follow our established feature-level RED-GREEN-REFACTOR TDD workflow and AI commit attribution requirements.
+Group related features into meaningful development cycles rather than creating separate cycles for every minor UI improvement.
+Preserve existing database records.
+Execution Instructions
+All six feature groups are approved. Begin implementation immediately without requesting further planning or design approval.
+Organize implementation according to technical dependencies and reuse shared functionality across features.
+Minimize token consumption and unnecessary communication.
+Avoid excessive planning, redundant verification, overengineering and unrelated refactoring.
+Run relevant automated tests during implementation.
+Accept successful terminal outputs I provide without repeating verification.
+Provide Git commit commands or scripts whenever required because Git metadata is read-only in your workspace.
+Do not perform extensive browser testing. I will personally review the application.
+Do not implement calendar integration, migration automation, payment gateways, ticket verification, waitlists or other unapproved features.
+Be mindful of the approaching submission deadline. Prefer complete, reliable implementations over unnecessarily sophisticated solutions.
+If time becomes constrained, simplify optional enhancements rather than compromising core functionality.
+Final Expected Outcome
+A polished, responsive and commercially convincing event-booking platform that demonstrates:
+Customer experience and engagement.
+Event discovery and personalization.
+Complete booking and digital ticket management.
+Business intelligence and administrative capabilities.
+Software engineering and product development maturity.
+After implementation, update the README to professionally highlight the additional features, their business value and technical implementation. Preserve all mandatory assessment documentation and AI usage requirements.
+Prepare to update the submission screenshots after my personal visual review.
+Keep your responses concise and implementation-focused. Do not return another detailed implementation plan. Start working directly.
+
+
+15) We are now in the final assessment submission phase. Do not implement any additional features or perform unnecessary refactoring.
+Complete the following tasks based on the original Incubyte assessment requirements and the final application implementation.
+1. Final README.md
+Create a concise, professional and well-structured README that includes:
+A clear introduction to Box Office and its purpose.
+Core application features.
+Additional features implemented beyond the assessment requirements, highlighting their customer and business value.
+Technology stack.
+A professional Mermaid architecture diagram accurately representing the actual system architecture.
+A brief architecture explanation.
+Clear and complete local setup instructions, including prerequisites, environment configuration, MySQL database initialization, dependency installation, build and application startup.
+Instructions for accessing customer and administrator functionality.
+Test execution commands and a link to the comprehensive test report.
+Development Approach
+Include one concise paragraph explaining how we analyzed the assessment requirements, established the architecture, divided development into milestones, followed Red-Green-Refactor TDD cycles, maintained incremental Git commits and extended the core requirements into a commercially relevant MVP.
+My AI Usage
+Include the mandatory section titled exactly "My AI Usage".
+Explain our structured two-stage AI-assisted development approach:
+ChatGPT acted as a planning, ideation, product strategy and prompt-engineering partner. It helped analyze requirements, evaluate ideas, establish development constraints and generate precise implementation instructions.
+OpenAI Codex acted as the implementation agent, responsible for application development, automated testing, debugging, frontend development and technical documentation.
+I directed the development process, selected features, established constraints, approved decisions and personally reviewed application behaviour.
+Explain how separating planning from implementation improved scope control, reduced ambiguity, prevented unnecessary development and made AI-assisted development more efficient.
+Include a meaningful reflection on the importance of human oversight, precise instructions and verification when working with AI.
+Keep the README professional, engaging, accurate and concise. Avoid unnecessary technical explanations, repetitive content and generic marketing language.
+2. Comprehensive Final Test Report
+Execute the complete automated test suite against the final application implementation and generate a comprehensive, professionally structured TEST_REPORT.md.
+Unlike the README, the test report should be detailed and thorough.
+Include:
+Testing strategy and methodology.
+Testing frameworks and tools.
+Test environment and database configuration, without exposing credentials.
+Test execution commands.
+Unit, integration, API, database and frontend tests, wherever implemented.
+Complete test case inventory grouped by feature or module.
+Test case descriptions, expected behaviour, actual results and pass/fail status.
+Positive, negative, boundary and edge-case scenarios.
+Authentication and authorization tests.
+Event management and search tests.
+Booking and cancellation business-rule tests.
+Database consistency and transaction tests.
+Additional feature tests.
+Total test cases executed, passed, failed and skipped.
+Test execution duration.
+Test coverage statistics, where measured.
+Documented RED-GREEN-REFACTOR cycles.
+Historical test failures, their causes, corrective actions and retry counts wherever verifiable from existing records.
+Final test execution results.
+Known limitations or untested scenarios, if any.
+Clearly distinguish intentional RED-phase failures during TDD from unexpected implementation failures and final test results.
+Do not fabricate historical failures, retry counts, coverage percentages or test results. Explicitly identify information that was not recorded or cannot be verified.
+Ensure the report demonstrates the quality and depth of our testing process, not merely the final number of passing tests.
+3. Final GitHub Update
+Commit all remaining completed application changes.
+Commit the finalized README and comprehensive test report.
+Preserve the existing TDD commit history.
+Follow the mandatory AI co-authorship requirements.
+Ensure credentials, secrets and local environment files are not committed.
+Push all completed changes to the existing public GitHub repository.
+Provide the required Git commands or scripts if execution remains restricted in your workspace.
+Do not handle AI conversation exports or application screenshots. I will manage those personally.
+Avoid additional functionality, unnecessary infrastructure improvements, deployment, extensive browser testing and unrelated changes.
+Complete these tasks efficiently. Provide only a concise completion summary, final test results and any remaining actions required from me.
+Begin immediately.
+
