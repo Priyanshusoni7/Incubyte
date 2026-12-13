@@ -1,0 +1,76 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/bookings.test.mjs
+Exit: 1
+
+ RUN  v4.1.12 C:/Users/Priyanshu/Documents/Incubyte
+
+ ❯ tests/db/bookings.test.mjs (3 tests | 3 failed) 638ms
+   × stores the exact historical price and restricts booking history and cancellation to the owner 12ms
+   × rejects invalid quantities and started events without changing inventory 6ms
+   × sells the final seat to one of two concurrent buyers 15ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  11:32:46
+   Duration  1.22s (transform 117ms, setup 0ms, import 324ms, tests 638ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/db/bookings.test.mjs > stores the exact historical price and restricts booking history and cancellation to the owner
+Error: expected 201 "Created", got 404 "Not Found"
+ ❯ tests/db/bookings.test.mjs:65:38
+     63| it('stores the exact historical price and restricts booking history an…
+     64|   const id = await fixture(5);
+     65|   const { body } = await book(id, 3).expect(201);
+       |                                      ^
+     66|   expect(body).toMatchObject({ eventId: id, userId: users[0], tickets:…
+     67|   expect(Number.isFinite(Date.parse(body.bookedAt))).toBe(true);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/db/bookings.test.mjs > rejects invalid quantities and started events without changing inventory
+Error: expected 400 "Bad Request", got 404 "Not Found"
+ ❯ tests/db/bookings.test.mjs:82:68
+     80| it('rejects invalid quantities and started events without changing inv…
+     81|   const id = await fixture(1);
+     82|   for (const tickets of [0, -1, 1.5, '1']) await book(id, tickets).exp…
+       |                                                                    ^
+     83|   await book(id, 2).expect(409);
+     84|   expect(await remaining(id)).toBe(1);
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/db/bookings.test.mjs > sells the final seat to one of two concurrent buyers
+AssertionError: expected [ 404, 404 ] to deeply equal [ 201, 409 ]
+
+- Expected
++ Received
+
+  [
+-   201,
+-   409,
++   404,
++   404,
+  ]
+
+ ❯ tests/db/bookings.test.mjs:97:56
+     95|   const id = await fixture(1);
+     96|   const attempts = await Promise.all([book(id, 1), book(id, 1, guest)]…
+     97|   expect(attempts.map(result => result.status).sort()).toEqual([201,40…
+       |                                                        ^
+     98|   expect(await remaining(id)).toBe(0);
+     99|   const [[row]] = await db.execute('SELECT COUNT(*) AS count FROM book…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
