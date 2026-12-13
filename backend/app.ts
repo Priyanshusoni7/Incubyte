@@ -1,3 +1,4 @@
+import {waitlist} from './waitlist.js';
 import express from 'express';
 import { resolve } from 'node:path';
 import { auth } from './auth/routes.js';
@@ -11,6 +12,7 @@ export const app = express();
 app.use('/api', protectMutations, express.json({ limit: '16kb' }));
 app.use('/api/auth', auth);
 app.use('/api/events', events);
+app.use('/api/waitlist',waitlist);
 app.use('/api', bookings, marketplace);
 app.use(express.static(resolve('dist/web')));
 app.get('/health', (_request, response) => {

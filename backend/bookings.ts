@@ -1,3 +1,4 @@
+import {protectQueue} from './waitlist.js';
 import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
@@ -25,6 +26,7 @@ bookings.post('/events/:id/book', requireUser, async (req, res) => {
     const event = await lockEvent(db, eventId);
     if (event.deleted_at) throw new HttpError(404, 'EVENT_NOT_FOUND', 'Event not found.');
     if (tickets > event.seats_available) throw conflict('Insufficient seats available.');
+    await protectQueue(db,eventId,res.locals.user.id,event.seats_available,tickets);
     const id = randomUUID();
     await db.execute('UPDATE events SET seats_available=seats_available-? WHERE id=?', [tickets,eventId]);
     await db.execute('INSERT INTO bookings (id,user_id,event_id,tickets,unit_price,total_price) SELECT ?,?,id,?,ticket_price,ticket_price * CAST(? AS UNSIGNED) FROM events WHERE id=?',

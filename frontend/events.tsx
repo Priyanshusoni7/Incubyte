@@ -144,6 +144,9 @@ export function EventCard({
   toggle,
   detail = false,
   featured = false,
+  queued,
+  join,
+  waitlist,
   admin,
   now,
   book,
@@ -155,6 +158,9 @@ export function EventCard({
   toggle: () => void;
   detail?: boolean;
   featured?: boolean;
+  queued: boolean;
+  join: () => void;
+  waitlist: () => void;
   event: EventItem;
   admin: boolean;
   now: number;
@@ -167,7 +173,7 @@ export function EventCard({
     started = !!e.deletedAt || Date.parse(e.startsAt) <= now;
   const d = new Date(e.startsAt);
   return (
-    <article className="event surface">
+    <article className={detail ? "event surface eventdetail" : "event surface"}>
       <header
         style={cover(e.category)}
         className={
@@ -222,50 +228,63 @@ export function EventCard({
         )}
         <p>{when(e.startsAt)}</p>
         <p>{e.venue}</p>
-        <div className="cost">
-          <strong>{price(e.ticketPrice)}</strong>
-          <span>{e.seatsAvailable} seats available</span>
-        </div>
-        {admin ? (
-          <>
-            <div className="actions">
-              <button onClick={edit}>Edit event</button>
-              <button className="quiet" onClick={remove}>
-                Delete
-              </button>
-            </div>
-            <Form className="buy" onSave={(v) => add(Number(v.seats))}>
+        <section className="purchase">
+          <div className="cost">
+            <strong>{price(e.ticketPrice)}</strong>
+            <span>{e.seatsAvailable} seats available</span>
+          </div>
+          {admin ? (
+            <>
+              <div className="actions">
+                <button onClick={edit}>Edit event</button>
+                <button className="quiet" onClick={remove}>
+                  Delete
+                </button>
+              </div>
+              <Form className="buy" onSave={(v) => add(Number(v.seats))}>
+                <Field
+                  label="Additional seats"
+                  name="seats"
+                  type="number"
+                  min={1}
+                  required
+                />
+                <button>Add seats</button>
+              </Form>
+            </>
+          ) : queued ? (
+            <button className="queuebutton" onClick={waitlist}>
+              View my waitlist position
+            </button>
+          ) : !started && !e.seatsAvailable ? (
+            <button className="primary queuebutton" onClick={join}>
+              Join waitlist
+            </button>
+          ) : (
+            <Form className="buy" onSave={() => book(Number(count))}>
               <Field
-                label="Additional seats"
-                name="seats"
+                label="Tickets"
                 type="number"
                 min={1}
+                max={e.seatsAvailable}
+                disabled={started || !e.seatsAvailable}
                 required
+                value={count}
+                onChange={(ev) => setCount(ev.target.value)}
               />
-              <button>Add seats</button>
+              <button
+                className="primary"
+                disabled={started || !e.seatsAvailable}
+              >
+                {started
+                  ? "Unavailable"
+                  : e.seatsAvailable
+                    ? "Book tickets"
+                    : "Sold out"}
+              </button>
             </Form>
-          </>
-        ) : (
-          <Form className="buy" onSave={() => book(Number(count))}>
-            <Field
-              label="Tickets"
-              type="number"
-              min={1}
-              max={e.seatsAvailable}
-              disabled={started || !e.seatsAvailable}
-              required
-              value={count}
-              onChange={(ev) => setCount(ev.target.value)}
-            />
-            <button className="primary" disabled={started || !e.seatsAvailable}>
-              {started
-                ? "Unavailable"
-                : e.seatsAvailable
-                  ? "Book tickets"
-                  : "Sold out"}
-            </button>
-          </Form>
-        )}
+          )}
+        </section>
       </div>
     </article>
   );

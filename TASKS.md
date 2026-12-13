@@ -128,3 +128,4 @@ Record important decisions and limitations with the task. Use actual outputs onl
 - Product UI RED: event details and post-booking confirmation are missing. See reports/tdd/product-ui-red.txt.
 - Product UI GREEN: event details, private wishlist, discovery, booking confirmation, QR/print pass and admin analytics integrated. See reports/tdd/product-ui-green.txt. Screenshot refresh follows personal visual review.
 - Waitlist and customer experience RED: two real inventory tests and one navigation test failed at the missing waitlist routes and destination. See reports/tdd/waitlist-red.txt.
+- Waitlist GREEN: transactional queue priority, membership and in-app opportunities; responsive customer and admin refinement. See reports/tdd/waitlist-green.txt. Screenshots await visual approval.

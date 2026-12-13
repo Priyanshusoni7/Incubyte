@@ -18,13 +18,14 @@ beforeEach(async () => {
       return Response.json({ error: { message: 'Availability has changed.' } }, { status: 409 });
     }
     if (path === '/api/events/ev-1') return Response.json(event);
+    if (path === '/api/waitlist') return Response.json({entries:[]});
     if (path === '/api/wishlist') return Response.json({events:[]});
     if (path === '/api/auth/me') return Response.json({ email: 'reader@example.test', role: 'USER' });
     if (path === '/api/bookings/me') return Response.json({ bookings: [booking] });
     return Response.json({ events: [event] });
   }));
   await import('../../frontend/main.tsx');
-  await screen.findByText(event.name);
+  await screen.findByRole("link",{name:/view details/i});
 });
 afterEach(() => vi.unstubAllGlobals());
 

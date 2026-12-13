@@ -1,0 +1,4 @@
+Command: node --env-file=.env node_modules/vitest/vitest.mjs run tests/db/bookings.test.mjs
+Exit: 0
+8 MySQL-backed tests passed, including queue priority, duplicate joins and transfer on leaving.
+5 ticket experience tests and 1 frontend entry test passed. Typecheck and production build passed.

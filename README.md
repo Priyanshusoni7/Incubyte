@@ -58,3 +58,8 @@ These screenshots document the original booking journey. Updated marketplace and
 ![Discover events on desktop](reports/screenshots/discovery.png)
 
 [Sign in](reports/screenshots/sign-in.png) · [Administrator controls](reports/screenshots/admin.png) · [My bookings](reports/screenshots/bookings.png) · [Mobile discovery](reports/screenshots/mobile.png)
+## Sold-out event waitlist
+
+Join a sold-out event from discovery or event details, then open **My waitlist** to see your position, leave, or claim a seat. An in-app notice refreshes every 15 seconds and when the window regains focus. When cancellations or an admin seat addition release inventory, the earliest members have priority for one ticket each. Surplus seats remain open to other buyers. Priority lasts until booking, leaving, event removal or event start.
+
+The queue uses a unique user/event membership and a database sequence for ordering. Joining, leaving and booking serialize on the same event row lock. A successful booking consumes membership in the inventory transaction. For an existing installation through migration 006, apply only `backend/migrations/007_event_waitlist.sql` to the application schema.

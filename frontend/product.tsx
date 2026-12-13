@@ -19,12 +19,12 @@ export function Pass({
   return (
     <section className="passpage">
       <h1>{confirmation ? "Booking confirmed" : "Digital ticket"}</h1>
-      <article className="pass">
+      <article className={active?"pass":"pass inactive"}>
         <header>
           <span>BOX OFFICE</span>
           <strong>{active ? "CONFIRMED" : "CANCELLED"}</strong>
         </header>
-        <div className="passbody">
+        <div className="passbody"><span className="passlabel">Admission pass</span>
           <h2>{b.name}</h2>
           <p>{when(b.startsAt)}</p>
           <p>{b.venue}</p>

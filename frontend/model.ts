@@ -26,7 +26,7 @@ export type Booking = {
   canCancel: boolean;
 };
 export type Values = Record<string, string>;
-export type View = "Discover" | "My bookings" | "Manage" | "My wishlist";
+export type View = "Discover" | "My bookings" | "Manage" | "My wishlist" | "My waitlist";
 export async function api<T>(
   path: string,
   method = "GET",

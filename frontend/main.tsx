@@ -1,3 +1,4 @@
+import { Queue, Spotlight, type QueueEntry } from "./queue";
 import { Pass, Analytics, Suggestions, type Metrics } from "./product";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -95,6 +96,56 @@ function App() {
     setSaved((await api<{ events: EventItem[] }>("wishlist")).events);
     setNotice(exists ? "Removed from wishlist." : "Saved to wishlist.");
   }
+  const [queue, setQueue] = useState<QueueEntry[]>([]);
+  const ready = queue.filter(
+    (e) => e.status === "available" && Date.parse(e.startsAt) > now,
+  );
+  async function readQueue() {
+    return (await api<{ entries: QueueEntry[] }>("waitlist")).entries;
+  }
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    const poll = async () => {
+      try {
+        const entries = await readQueue();
+        if (active) setQueue(entries);
+      } catch {
+        /* Retry on next focus or poll. */
+      }
+    };
+    const timer = setInterval(poll, 15000);
+    window.addEventListener("focus", poll);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener("focus", poll);
+    };
+  }, [user]);
+  function changeQueue(id: string, leave: boolean) {
+    void run(async () => {
+      await api("waitlist/" + id, leave ? "DELETE" : "PUT");
+      setQueue(await readQueue());
+      setNotice(leave ? "You left the waitlist." : "You joined the waitlist.");
+    });
+  }
+  function claim(e: QueueEntry) {
+    decide({
+      title: "Book your available seat?",
+      description: e.name + " · " + price(e.ticketPrice),
+      confirm: "Confirm booking",
+      dismiss: "Go back",
+      action: async () => {
+        const b = await api<Booking>("events/" + e.eventId + "/book", "POST", {
+          tickets: 1,
+        });
+        clearDetail();
+        setPass({ ...b, name: e.name, venue: e.venue, startsAt: e.startsAt });
+        setConfirmation(true);
+        await load("Discover");
+      },
+    });
+  }
   async function run(action: () => Promise<void>) {
     setBusy(true);
     setError("");
@@ -108,16 +159,18 @@ function App() {
     }
   }
   async function load(page: View, values: Values = filters) {
-    const [wishlist, historyRows, all] = await Promise.all([
+    const [entries, wishlist, historyRows, all] = await Promise.all([
+      readQueue(),
       api<{ events: EventItem[] }>("wishlist"),
       api<{ bookings: Booking[] }>("bookings/me"),
       api<{ events: EventItem[] }>("events/search?"),
     ]);
+    setQueue(entries);
     setSaved(wishlist.events);
     setBookings(historyRows.bookings);
     setCatalog(all.events);
     if (page === "Manage") setMetrics(await api<Metrics>("admin/analytics"));
-    if (page === "My wishlist") return;
+    if (page === "My wishlist" || page === "My waitlist") return;
     if (page === "My bookings") {
       return;
     }
@@ -183,6 +236,7 @@ function App() {
                   [
                     "Discover",
                     "My wishlist",
+                    "My waitlist",
                     "My bookings",
                     ...(user.role === "ADMIN" ? ["Manage"] : []),
                   ] as View[]
@@ -208,6 +262,7 @@ function App() {
                     setSaved([]);
                     setCatalog([]);
                     setMetrics(null);
+                    setQueue([]);
                     setUser(null);
                     setView("Discover");
                     setFilters({});
@@ -238,10 +293,22 @@ function App() {
             Loading…
           </p>
         )}
+        {user && ready.length > 0 && view !== "My waitlist" && !pass && (
+          <div className="offer" role="status">
+            A waitlisted seat is available.{" "}
+            <button onClick={() => go("My waitlist")}>View opportunity</button>
+          </div>
+        )}
         <fieldset disabled={busy}>
           {!user ? (
             <section className="authlayout">
-              <div className="stage" aria-hidden="true" />
+              <div className="stage" aria-hidden="true">
+                <span className="authmark">
+                  BOX
+                  <br />
+                  OFFICE
+                </span>
+              </div>
               <div className="authbox">
                 <h1>{register ? "Create an account" : "Sign in"}</h1>
                 <p>
@@ -313,6 +380,11 @@ function App() {
           ) : (
             <>
               <div className="heading">
+                {detail && (
+                  <button className="link" onClick={() => go("Discover")}>
+                    ← Discover
+                  </button>
+                )}
                 <h1>
                   {detail
                     ? "Event details"
@@ -323,6 +395,12 @@ function App() {
                         : view}
                 </h1>
               </div>
+              {!detail &&
+                view === "Discover" &&
+                available.length > 0 &&
+                !Object.values(filters).some(Boolean) && (
+                  <Spotlight event={available[0]} />
+                )}
               {!detail && view === "Discover" && (
                 <Filters
                   key={JSON.stringify(filters)}
@@ -361,29 +439,45 @@ function App() {
                 <Analytics data={metrics} />
               )}
               {!detail && view === "Manage" && (
-                <Editor
+                <details
+                  className="admineditor"
                   key={edit?.id ?? "new"}
-                  event={edit}
-                  reset={() => setEdit(null)}
-                  save={(v) =>
-                    void run(async () => {
-                      const data: Record<string, string | number> = {
-                        ...v,
-                        startsAt: new Date(v.startsAt).toISOString(),
-                      };
-                      if (!edit) data.seatsAvailable = Number(v.seatsAvailable);
-                      await refresh(
-                        "events" + (edit ? "/" + edit.id : ""),
-                        edit ? "PUT" : "POST",
-                        data,
-                        "Event saved.",
-                      );
-                      setEdit(null);
-                    })
-                  }
-                />
+                  open={edit ? true : undefined}
+                >
+                  <summary>
+                    {edit ? "Edit selected event" : "Create an event"}
+                  </summary>
+                  <Editor
+                    key={edit?.id ?? "new"}
+                    event={edit}
+                    reset={() => setEdit(null)}
+                    save={(v) =>
+                      void run(async () => {
+                        const data: Record<string, string | number> = {
+                          ...v,
+                          startsAt: new Date(v.startsAt).toISOString(),
+                        };
+                        if (!edit)
+                          data.seatsAvailable = Number(v.seatsAvailable);
+                        await refresh(
+                          "events" + (edit ? "/" + edit.id : ""),
+                          edit ? "PUT" : "POST",
+                          data,
+                          "Event saved.",
+                        );
+                        setEdit(null);
+                      })
+                    }
+                  />
+                </details>
               )}
-              {!detail && view === "My bookings" ? (
+              {!detail && view === "My waitlist" ? (
+                <Queue
+                  entries={queue}
+                  leave={(id) => changeQueue(id, true)}
+                  claim={claim}
+                />
+              ) : !detail && view === "My bookings" ? (
                 <div className="list">
                   {bookings.map((b) => (
                     <BookingCard
@@ -451,6 +545,9 @@ function App() {
                     ).map((e) => (
                       <EventCard
                         key={e.id}
+                        queued={queue.some((q) => q.eventId === e.id)}
+                        join={() => changeQueue(e.id, false)}
+                        waitlist={() => go("My waitlist")}
                         event={e}
                         detail={!!detail}
                         saved={saved.some((item) => item.id === e.id)}

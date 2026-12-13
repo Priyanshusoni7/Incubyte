@@ -613,3 +613,348 @@ dialog::backdrop {
     gap: 0.4rem;
   }
 }
+/* Shared editorial layout and ticket surfaces. */
+:root {
+  --ink: #192821;
+  --red: #235840;
+  --line: #cfdbcf;
+  color: var(--ink);
+  background: #f5f5ee;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+.mast {
+  background: #122c24;
+  color: #fbf8e8;
+  border: 0;
+}
+.bar {
+  min-height: 76px;
+}
+.brand {
+  letter-spacing: -0.055em;
+  font-size: 1.5rem;
+}
+.brand i {
+  background: #d9ef9d;
+  color: #183b2a;
+  border-radius: 3px;
+}
+.mast button {
+  color: #eef4ed;
+  background: transparent;
+  border-color: #60766a;
+}
+.mast nav [aria-current] {
+  background: #d9ef9d;
+  color: #1c3829;
+}
+.mast button:hover:enabled {
+  background: #294739;
+  color: white;
+}
+main {
+  max-width: 1240px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.heading h1,
+.authbox h1,
+.passpage h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  line-height: 1.05;
+}
+.spotlight {
+  background: #203c31;
+  color: #f6f6e5;
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 0 0 1.4rem;
+  min-height: 235px;
+}
+.spotlight > div {
+  padding: clamp(1.4rem, 4vw, 3.2rem);
+  align-self: center;
+}
+.spotlight h2 {
+  font:
+    500 clamp(1.9rem, 4vw, 3.3rem)/1.05 Georgia,
+    serif;
+  color: inherit;
+  margin: 0.55rem 0;
+}
+.spotlight > div > span,
+.passlabel,
+.signal {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.spotlight p {
+  color: #dae6d9;
+}
+.spotlight a {
+  display: inline-flex;
+  gap: 1.2rem;
+  background: #d9ef9d;
+  color: #193429;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font-weight: 650;
+  margin-top: 1rem;
+}
+.spotlight img {
+  width: 100%;
+  height: 100%;
+  max-height: 330px;
+  object-fit: cover;
+}
+.primary {
+  background: #245940;
+  border-color: #245940;
+}
+.primary:hover:enabled {
+  background: #17452f;
+}
+.filters {
+  padding: 1rem 1.3rem;
+}
+.chips button,
+.cardlinks button {
+  border-radius: 100px;
+}
+.chips [aria-pressed="true"],
+.cardlinks [aria-pressed="true"] {
+  background: #dcebcf;
+  color: #1e402c;
+}
+.sectiontitle {
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+}
+.poster {
+  height: 185px;
+}
+.event {
+  display: flex;
+  flex-direction: column;
+}
+.cardbody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.cardbody h2,
+.receipt h2,
+.queue h2 {
+  font:
+    600 1.55rem/1.12 Georgia,
+    serif;
+}
+.cardlinks {
+  order: 0;
+  margin: 0.55rem 0;
+}
+.purchase {
+  margin-top: auto;
+}
+.status {
+  color: #325f44;
+}
+.cost strong {
+  font-size: 1.35rem;
+}
+.buy .primary,
+.queuebutton {
+  flex: 1;
+}
+.queuebutton {
+  width: 100%;
+  margin-top: 0.8rem;
+}
+.eventdetail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.detailgrid {
+  max-width: none;
+}
+.detailgrid .poster {
+  height: 100%;
+  min-height: 325px;
+}
+.detailgrid .cardbody {
+  padding: clamp(1.3rem, 3vw, 2.6rem);
+}
+.story p {
+  white-space: pre-line;
+}
+.receipt,
+.queueitem {
+  border-left: 5px solid #82a481;
+}
+.stub {
+  min-width: 180px;
+}
+.authlayout {
+  max-width: 1060px;
+  box-shadow: 0 14px 40px #1534210d;
+}
+.stage {
+  display: flex;
+  align-items: end;
+  padding: 2rem;
+}
+.authmark {
+  font:
+    bold clamp(3rem, 6vw, 5.7rem)/0.8 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+  color: white;
+  text-shadow: 0 2px 15px #0008;
+}
+.authbox {
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+.pass header {
+  background: #1b3b2b;
+}
+.pass {
+  background: #fffef4;
+  border-color: #bdc8af;
+}
+.passbody {
+  border-left: 8px solid #c7e69a;
+}
+.passlabel {
+  color: #476243;
+}
+.pass.inactive header {
+  background: #555;
+}
+.analytics .stats div {
+  border-top: 3px solid #87a979;
+}
+.analytics .stats dd {
+  font-variant-numeric: tabular-nums;
+}
+.admineditor {
+  margin: 1rem 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.admineditor > summary {
+  padding: 1rem;
+  font-weight: 650;
+}
+.admineditor .editor {
+  border: 0;
+}
+.queue {
+  display: grid;
+  gap: 1rem;
+}
+.queueitem {
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+}
+.queueitem.available,
+.offer {
+  background: #e5f1d2;
+}
+.place {
+  display: grid;
+  text-align: center;
+  padding-right: 1rem;
+  border-right: 1px dashed #839b83;
+}
+.place b {
+  font:
+    2rem Georgia,
+    serif;
+}
+.queueactions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.signal {
+  color: #3f6449;
+}
+.offer {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+.offer button {
+  margin-left: 0.6rem;
+}
+.feedback.error {
+  background: #ffe9e6;
+  color: #822b23;
+}
+@media (max-width: 740px) {
+  .bar {
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 0;
+  }
+  .mast nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .mast nav button {
+    white-space: nowrap;
+  }
+  .spotlight {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .spotlight img {
+    order: -1;
+    height: 145px;
+  }
+  .spotlight > div {
+    padding: 1.25rem;
+  }
+  .eventdetail {
+    grid-template-columns: 1fr;
+  }
+  .detailgrid .poster {
+    height: 190px;
+    min-height: 0;
+  }
+  .queueitem {
+    grid-template-columns: auto 1fr;
+  }
+  .queueactions {
+    grid-column: 1/-1;
+  }
+  .authmark {
+    font-size: 3rem;
+  }
+  .stub {
+    min-width: 0;
+  }
+}
+@media print {
+  .offer,
+  .authmark {
+    display: none !important;
+  }
+}
